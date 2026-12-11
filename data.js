@@ -102,30 +102,6 @@ const HOME = {
 
 const POSTS = [
   {
-    slug: 'bong-bong-xa-phong-mua-he', date: '2026-11-17', read: '3 min read', tags: ['life', 'essay', 'tiếng việt'],
-    title: 'Bong bóng xà phòng mùa hè',
-    excerpt: 'Mùa hè năm đó, em thổi ra một quả bong bóng xà phòng. Hoặc có thể, nó tự bay đến em. Em không chắc.',
-    body: [
-      { p: 'Mùa hè năm đó, em thổi ra một quả bong bóng xà phòng.' },
-      { p: 'Hoặc có thể, nó tự bay đến em. Em không chắc. Em chỉ nhớ rằng một ngày, trên lòng bàn tay em có một thứ gì đó — lung linh, mỏng manh.' },
-      { p: 'Có những thứ đẹp ta nhìn thấy và muốn giữ. Có những thứ đẹp ta nhìn thấy và biết ngay — mình không xứng đáng để giữ thứ này. Nhưng bàn tay thì đã khép lại rồi.' },
-      { p: 'Nó ở đó — lập lòe xanh lam rồi chuyển sang tím, ánh hồng nhạt lướt qua mặt cầu rồi tan vào sắc vàng mật ong, cả một vũ trụ nhỏ xíu cuộn mình trong lớp màng mỏng hơn hơi thở, lung linh như thể ánh sáng cũng đang mơ ngủ — nhẹ nhàng đậu xuống khoảng trống giữa các ngón tay em. Những thứ như thế này không tồn tại trong cuộc đời em. Cuộc đời em là những bài toán chưa giải xong, những đêm không ngủ, những buổi chiều đi bộ một mình về nhà qua con phố quen đến mức nhắm mắt cũng không lạc. Cuộc đời em không có chỗ cho thứ gì lung linh đến vậy.' },
-      { p: 'Những thứ đẹp như thế này không xảy ra với em. Những thứ đẹp như thế này không <em>ở lại</em> với em.' },
-      { p: 'Anh biết cảm giác khi cầm bong bóng xà phòng không?' },
-      { p: 'Nó nằm trên tay. Nhẹ hều. Anh cảm nhận được hơi ấm của nó — hay có thể đó là hơi ấm của chính tay anh truyền sang, anh không phân biệt được — ánh sáng khúc xạ qua lớp màng mỏng, cả thế giới thu nhỏ bên trong: méo mó, lộn ngược, nhưng vẫn là thế giới. Vẫn có bầu trời. Vẫn có mặt anh, nhỏ xíu, cong vẹo, đang nhìn lại chính mình từ bên kia lớp màng.' },
-      { p: 'Và anh không biết khi nào nó vỡ.' },
-      { p: 'Anh chỉ biết rằng nó sẽ vỡ. Mọi quả bong bóng xà phòng đều vỡ. Đó không phải là câu hỏi. Câu hỏi là — anh sẽ làm gì trong khoảng thời gian nó còn ở đó?' },
-      { p: 'Có thể là bây giờ. Có thể là câu tiếp theo em nói. Có thể là tin nhắn tiếp theo em quên trả lời, hoặc trả lời sai, hoặc trả lời đúng nhưng sai giọng. Có thể là lần tiếp theo em không hiểu anh muốn gì, và anh không hiểu em đang nghĩ gì, và chúng ta đứng hai bên một bức tường kính — nhìn thấy nhau rõ ràng, từng nét mặt, từng cử chỉ, từng lần anh cắn môi khi cố giấu rằng anh đang buồn — mà không thể chạm tới. Tay áp vào kính, lạnh ngắt, và khoảng cách giữa hai lòng bàn tay chỉ là vài centimet, nhưng vài centimet ấy nặng hơn cả đại dương.' },
-      { p: 'Em muốn nó. Trời ơi, em muốn nó. Em muốn nó nhiều hơn bất kỳ thứ gì em từng muốn — nhiều hơn cả tấm bằng, nhiều hơn cả những đêm thức trắng vì giấc mơ nào đó xa vời. Muốn đến mức cảm giác như ai đó xé một đường dài từ ngực xuống bụng, nhẹ nhàng thôi, không vội, và thả vào đó một thứ gì đó vừa ấm vừa lạnh — một thứ vừa là hạnh phúc vừa là sợ hãi, và em không phân biệt được nữa, chỉ biết rằng nó ở đó, và nó nặng, và nó không chịu rời đi.' },
-      { p: 'Nhưng <em>muốn</em> thì có đủ không?' },
-      { p: 'Nếu em chăm sóc tốt hơn, nó có ở lại không?<br>Nếu em ít sai hơn, nó có bền hơn không?<br>Nếu em yêu <em>đúng cách</em> hơn — whatever that means — nó có ngừng run rẩy trên tay em không?<br>Hay bong bóng xà phòng, by nature, không được thiết kế để tồn tại?' },
-      { p: 'Em muốn hiểu anh hơn. Nhưng "hơn" bao nhiêu mới là đủ? Và nếu em cố gắng hết sức mà vẫn chỉ hiểu được một nửa, thì nửa còn lại — nửa mà em không bao giờ chạm tới — liệu có phải là lý do anh rời đi?' },
-      { p: 'Em biết mình đang phạm lỗi. Liên tục.' },
-      { p: 'Không phải lỗi lớn. Không phải lỗi có chủ đích. Mà là những lỗi nhỏ, lặt vặt, kiểu như quên hỏi anh hôm nay thế nào, hoặc nói một câu đùa không đúng lúc, hoặc im lặng khi lẽ ra phải lên tiếng. Những thứ nhỏ đến mức bình thường chẳng ai để ý. Nhưng bong bóng xà phòng thì để ý tất cả.' },
-      { p: 'Mỗi lần sai, em cảm nhận được lớp màng mỏng rung lên. Như ai đó búng nhẹ vào quả bong bóng — chưa vỡ, nhưng méo đi một chút. Và mỗi lần méo, nó không bao giờ tròn lại hoàn toàn. Hình dạng thay đổi, ánh sáng khúc xạ theo cách khác, và thế giới bên trong — thế giới của chúng ta — trông hơi lệch so với lúc trước.' }
-    ]
-  },
-  {
     slug: 'tu-hang-ghe-cuoi-cung', date: '2026-09-10', read: '3 min read', tags: ['life', 'essay', 'tiếng việt'],
     title: 'Từ hàng ghế cuối cùng',
     excerpt: 'Hàng ghế cuối cùng, về bản chất, là một hàng ghế không được mấy ai chọn. Ấy vậy mà nó cũng có cho riêng mình vài ưu điểm mà ít người để ý.',
