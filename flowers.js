@@ -1,4 +1,4 @@
-/* Flower photographs: hoa lam tinh (nemophila) and hoa giấy (bougainvillea) from Wikimedia Commons
+/* Flower photographs: tweedia and hoa giấy (bougainvillea) from Wikimedia Commons
    (see assets/flowers/CREDITS.md), cut out and served as WebP. FLOWERS.garden(key) scatters a seeded handful of them
    around a page — the same page always gets the same arrangement, different pages differ.
    FLOWERS.rail and FLOWERS.footer are small fixed sprigs. */
@@ -13,7 +13,7 @@ const FLOWERS = (() => {
   };
   const hash = (s) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7);
 
-  const STOCK = ['lam-tinh-a', 'hoa-giay-a', 'lam-tinh-b', 'lam-tinh-c', 'hoa-giay-b', 'lam-tinh-d', 'lam-tinh-e', 'hoa-giay-c'];
+  const STOCK = ['tweedia-a', 'hoa-giay-a', 'tweedia-b', 'tweedia-c', 'hoa-giay-b', 'tweedia-d', 'tweedia-e', 'hoa-giay-c', 'tweedia-f', 'tweedia-g'];
 
   function bloom(name, { w, o = 0.85, r = 0, flip = false, deep = false, pos = '' }) {
     const vars = `--w:${w}px;--o:${o};--r:${r.toFixed(1)}deg;--f:${flip ? -1 : 1};${pos}`;
@@ -54,13 +54,13 @@ const FLOWERS = (() => {
 
   const rail = [
     bloom('hoa-giay-b', { w: 190, o: 0.7, r: -12, pos: 'left:-10px;top:0' }),
-    bloom('lam-tinh-c', { w: 96, o: 0.9, r: 18, pos: 'left:70px;top:70px' })
+    bloom('tweedia-d', { w: 96, o: 0.9, r: 18, pos: 'left:70px;top:70px' })
   ].join('');
 
   const footer = [
-    bloom('lam-tinh-e', { w: 42, r: -14 }),
+    bloom('tweedia-g', { w: 42, r: -14 }),
     bloom('hoa-giay-a', { w: 46, r: 8 }),
-    bloom('lam-tinh-a', { w: 40, r: 22, flip: true })
+    bloom('tweedia-b', { w: 40, r: 22, flip: true })
   ].join('');
 
   return { garden, rail, footer };
