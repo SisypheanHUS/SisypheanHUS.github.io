@@ -101,8 +101,7 @@ const HOME = {
   ],
   now: [
     { role: 'Research Consultant', org: 'WorldQuant BRAIN', what: 'I use techniques such as pre-measured signal pooling (alpha pool), correlation-penalized scoring with hard prod-corr gates, bandit-style weighted sampling with decay (Efraimidis–Spirakis), closed-form local optimization instead of black-box search, and out-of-sample-only validation for capital allocation.' },
-    { role: 'Research Assistant', org: 'Vietnam Academy of Science and Technology · Institute of Physics', what: 'Raman spectroscopy with Bayesian and deep-learning methods. Supervisor: Dr Vu Duong.', quip: 'If you’re reading this, professor. thank you for guiding a confused particle.' },
-    { role: 'Backend Developer', org: 'Atlassian Partner', what: 'Supporting enterprise e-commerce on SAP Commerce Cloud (Hybris): tickets, incidents, release validation.' }
+    { role: 'Research Assistant', org: 'Vietnam Academy of Science and Technology · Institute of Physics', what: 'Raman spectroscopy with Bayesian and deep-learning methods. Supervisor: Dr Vu Duong.', quip: 'If you’re reading this, professor. thank you for guiding a confused particle.' }
   ],
   reading: [
     { ref: 'Trefethen & Bau', title: 'Numerical Linear Algebra' },
@@ -648,7 +647,7 @@ const RESUME = {
   roles: [
     {
       role: 'Backend Developer', org: 'Atlassian Partner',
-      place: 'Hanoi, Vietnam', when: 'Nov 2026 — Present',
+      place: 'Hanoi, Vietnam', when: 'Nov — Dec 2026',
       bullets: [
         'Supporting enterprise e-commerce operations on SAP Commerce Cloud (Hybris), including order flows, catalogue, pricing, promotions, inventory, payment, and delivery.',
         'Investigating technical issues through log analysis, configuration checks, SQL queries, and defect reproduction, managing technical tickets and escalations in Jira according to SLA requirements.',
