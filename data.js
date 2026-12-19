@@ -102,7 +102,7 @@ const HOME = {
 
 const POSTS = [
   {
-    slug: 'dung-lai-o-hue', date: '2026-12-20', read: '6 min read', tags: ['life', 'diary', 'huế', 'tiếng việt'],
+    slug: 'dung-lai-o-hue', date: '2026-12-20', read: '7 min read', tags: ['life', 'diary', 'huế', 'tiếng việt'],
     title: 'Dừng lại ở Huế',
     excerpt: 'Đến Huế khiến tôi dừng lại một chút, chậm lại một chút, và nhìn lại bản thân đôi điều.',
     body: [
@@ -140,17 +140,21 @@ const POSTS = [
       { p: 'Một người bạn từng nói với tôi rằng tôi nên học cách yêu bản thân, học cách thấy đủ từ tận trong lòng mình thay vì đi tìm điều đó ở người khác. Có lẽ học nấu ăn cũng là một cách như vậy. Đó là một điều khá hay mà tôi đã bỏ lỡ. Thật ra tôi biết nấu chứ, chỉ là chưa ngon lắm thôi.' },
       { img: 'assets/hue-2026/sala.jpg', cap: 'Bữa trưa ở quán chay Sala, cạnh hồ nước.' },
       { pair: [
-        { img: 'assets/hue-2026/mon-chien.jpg', cap: 'Món chiên xù.' },
+        { img: 'assets/hue-2026/mon-chien.jpg', cap: 'Tàu hũ non chiên xù.' },
         { img: 'assets/hue-2026/goi-nam.jpg', cap: 'Gỏi nấm, bánh tráng mè.' }
       ] },
       { p: 'Sắp tới tôi sẽ ở cùng Mạnh, một người bạn mà dạo gần đây, chẳng hiểu sao, hai đứa nói chuyện với nhau rất nhiều. Tôi quý cậu ấy hơn bao giờ hết.' },
       { p: 'Hôm trước đi chơi với chị, tôi có dịp thử bắn cung và thấy rất thích. Về Hà Nội, tôi sẽ tìm một chỗ để tập. Chắc sẽ hay lắm.' },
       { p: 'Nhiều điều còn dang dở thật, nhưng cũng thật nhiều điều đáng mong chờ. Tôi mong chín tháng còn lại ở Việt Nam sẽ thật trọn vẹn, và tôi sẽ dành được nhiều thời gian nhất có thể cho những người mình thương yêu.' },
+      { p: 'Tôi đã đến Huế để gặp một người mà đã lâu rồi tôi chưa có cơ hội gặp, và rất muốn gặp. Có vẻ như cuộc gặp ấy cũng không được suôn sẻ cho lắm. Nhưng tôi mong là chị ấy cũng đã có một ngày đi chơi vui vẻ với tôi.' },
+      { p: 'Gặp được chị ấy, tôi thấy an tâm phần nào về những điều còn bộn bề trong mình. Tôi mong chị ấy sẽ luôn bình an, vui vẻ, mạnh khỏe, có thật nhiều hạnh phúc và luôn gặp được nhiều may mắn.' },
+      { p: 'Tôi cũng mong chị ấy sẽ biết quan tâm tới bản thân hơn, giữ gìn sức khỏe của mình hơn. Tôi nghĩ chị ấy cũng đang làm điều đó, tuy có vẻ chưa được tốt lắm, ít nhất là từ góc độ của tôi. Tôi mong rằng trong lúc đi tìm những thứ mình muốn và mơ ước, chị ấy cũng không quên để ý tới bản thân mình hơn một tí.' },
+      { p: 'Đó là những gì tôi muốn nhắn gửi. Hãy bình an nhé.' },
       { p: 'Hôm nay chỉ vậy thôi.' },
       { p: 'Cảm ơn Huế. Cảm ơn một người, và thêm một người nữa cũng ở Huế, đã giúp tôi nhận ra những điều này.' },
       { p: 'Em cảm ơn.' },
       { pair: [
-        { img: 'assets/hue-2026/meo.jpg', cap: 'Con mèo không chịu nhìn ống kính.' },
+        { img: 'assets/hue-2026/meo.jpg', cap: 'Lúc gặp con mèo này, chị ấy bảo: “Ê, con mèo này hiền lắm, bế nó đi.” Rồi chị ấy nghịch, nó chạy đi mất. Chạy đi đâu rồi thì tôi không nhớ lắm.' },
         { img: 'assets/hue-2026/cho.jpg', cap: 'Bạn nhỏ đi ngang qua, 18 tháng 12.' }
       ] }
     ]
