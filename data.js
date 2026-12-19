@@ -85,8 +85,15 @@ const NAV = [
    todo:   { title: '…', note: '…', by: '2027-03', done: true }                note, by, done optional
    vision: { img: 'assets/next/….jpg', cap: '…' } */
 const NEXT = {
-  focus: null,
-  todo: [],
+  focus: { title: 'Thi IELTS' },
+  todo: [
+    { title: 'Viết paper về Raman Framework' },
+    { title: 'Đọc quyển sách còn dang dở' },
+    { title: 'Đi học bắn cung' },
+    { title: 'Học làm thơ' },
+    { title: 'APS &amp; Uni-assist' },
+    { title: 'DataTech' }
+  ],
   vision: []
 };
 
