@@ -3,7 +3,7 @@
 
 const UI = {
   role: 'Applied mathematics · Hanoi',
-  search: 'Search notes, posts, files…',
+  search: 'Search posts, projects, books…',
   homeKicker: 'Applied mathematics · alpha researcher · writes things down',
   epigraph: 'One must imagine Sisyphus happy.',
   epigraphSource: 'Albert Camus, The Myth of Sisyphus',
@@ -17,7 +17,6 @@ const UI = {
   back: 'Back',
   contents: 'Contents',
   blogTitle: 'Blog',
-  notesTitle: 'Technical notes',
   projectsTitle: 'Projects',
   pubsTitle: 'Publications',
   activitiesTitle: 'Academic activities',
@@ -35,10 +34,10 @@ const UI = {
   awards: 'Awards',
   aboutTitle: 'About',
   elsewhere: 'Elsewhere',
-  nextTitle: 'Next',
-  nextFocus: 'The one that matters most now',
-  nextTodo: 'Then',
-  nextDone: 'Done',
+  nextTitle: 'The hill ahead',
+  nextFocus: 'The stone I am pushing now',
+  nextTodo: 'Waiting at the foot of the hill',
+  nextDone: 'Over the top',
   nextVision: 'Vision board',
   resultsFor: 'Results for',
   results: 'results',
@@ -65,16 +64,14 @@ const UI = {
 const NAV = [
   { id: 'home', num: '01', label: 'Home' },
   { id: 'blog', num: '02', label: 'Blog' },
-  { id: 'notes', num: '03', label: 'Technical notes' },
-  { id: 'projects', num: '04', label: 'Projects' },
-  { id: 'publications', num: '05', label: 'Publications' },
-  { id: 'materials', num: '06', label: 'Materials' },
-  { id: 'resume', num: '07', label: 'Resume' },
-  { id: 'about', num: '08', label: 'About' },
-  { id: 'next', num: '09', label: 'Next' }
+  { id: 'publications', num: '03', label: 'Publications' },
+  { id: 'materials', num: '04', label: 'Materials' },
+  { id: 'resume', num: '05', label: 'Resume' },
+  { id: 'about', num: '06', label: 'About' },
+  { id: 'next', num: '07', label: 'The hill ahead' }
 ];
 
-/* The Next page. Parts left empty are not shown.
+/* The hill ahead (#/next). Parts left empty are not shown.
    focus:  { title: '…', why: '…', by: '2027-03', img: 'assets/next/….jpg' }   why, by, img optional
    todo:   { title: '…', note: '…', by: '2027-03', done: true }                note, by, done optional
    vision: { img: 'assets/next/….jpg', cap: '…' } */

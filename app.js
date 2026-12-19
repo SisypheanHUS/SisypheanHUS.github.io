@@ -1,4 +1,4 @@
-/* Renderer + hash router. Routes: #/ #/blog #/blog/:slug #/notes #/projects
+/* Renderer + hash router. Routes: #/ #/blog #/blog/:slug
    #/publications #/materials #/resume #/about #/next. Hashes that do not
    start with "#/" are in-page anchors (post TOC) and are ignored here. */
 
@@ -58,7 +58,7 @@ function renderHome() {
       <span style="margin-left:auto;flex:none;font:400 10px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent)">${L(UI.readingNow)}</span>
     </div>`).join('');
 
-  const latestRows = POSTS.map((p) => `
+  const latestRows = POSTS.slice(0, 3).map((p) => `
     <a href="#/blog/${p.slug}" class="plain-link hover-tint" data-from="home" style="display:block;padding:16px 0;border-bottom:1px solid var(--color-divider)">
       <div style="margin-bottom:6px">${postRowMeta(p)}</div>
       <div style="font:800 15px/1.3 var(--font-heading)">${L(p.title)}</div>
@@ -194,33 +194,6 @@ function renderPost(slug) {
   </article>`;
 }
 
-function renderReserved(num, title) {
-  return `<div style="max-width:900px">${sectionHeader(num, title)}${emptyState()}</div>`;
-}
-
-function renderProjects() {
-  const rows = PROJECTS.map((p) => `
-    <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--color-divider)">
-      <span style="font:400 10px/1.6 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent)">${L(p.kind)}</span>
-      <div>
-        <div style="font:400 13px/1.5 var(--font-body);opacity:.72;margin-bottom:6px">${p.date}</div>
-        <h3 style="margin:0 0 8px;font-size:19px;line-height:1.3;letter-spacing:-.01em;max-width:44ch;font-family:var(--font-heading)">${L(p.title)}</h3>
-        <div style="font:400 13.5px/1.55 var(--font-body);opacity:.78;max-width:66ch">${L(p.summary)}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">${(p.tags || []).map((t) => `<span class="tag tag-neutral">${t}</span>`).join('')}</div>
-        <div style="display:flex;gap:18px;margin-top:14px;font:400 13px/1 var(--font-body)">
-          ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener" class="quiet-link">${L(UI.liveSite)} ↗</a>` : ''}
-          ${p.source ? `<a href="${p.source}" target="_blank" rel="noopener" class="quiet-link">${L(UI.sourceCode)} ↗</a>` : ''}
-        </div>
-      </div>
-    </div>`).join('');
-
-  return `
-  <div style="max-width:880px">
-    ${sectionHeader('04', L(UI.projectsTitle))}
-    ${rows || emptyState()}
-  </div>`;
-}
-
 function renderPublications() {
   const pubs = PUBS.map((p) => `
     <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--color-divider)">
@@ -234,7 +207,7 @@ function renderPublications() {
 
   return `
   <div style="max-width:880px">
-    ${sectionHeader('05', L(UI.pubsTitle))}
+    ${sectionHeader('03', L(UI.pubsTitle))}
     ${pubs}
   </div>`;
 }
@@ -259,7 +232,7 @@ function renderMaterials() {
 
   return `
   <div style="max-width:920px">
-    ${sectionHeader('06', L(UI.materialsTitle))}
+    ${sectionHeader('04', L(UI.materialsTitle))}
     <h3 style="margin:0 0 14px;font-weight:300;font-size:31px;letter-spacing:.03em;font-family:var(--font-heading)">${UI.canonTitle}</h3>
     <p style="max-width:62ch;font:400 17.5px/1.66 var(--font-body);opacity:.8;margin:0 0 46px;text-wrap:pretty">${L(UI.materialsIntro)}</p>
     ${groups}
@@ -297,6 +270,24 @@ function renderResume() {
         </div>`).join('')}
     </div>`;
 
+  const projects = `
+    <div style="display:flex;flex-direction:column;gap:24px">
+      ${PROJECTS.map((p) => `
+        <div>
+          <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
+            <span style="font:600 21px/1.25 var(--font-heading);letter-spacing:.01em">${L(p.title)}</span>
+            <span style="margin-left:auto;font:400 12.5px/1.4 var(--font-body);opacity:.72">${p.date}</span>
+          </div>
+          <div style="font:400 14px/1.5 var(--font-body);color:var(--color-accent-700);margin-top:3px">${L(p.kind)}</div>
+          <p style="margin:10px 0 0;font:400 13.5px/1.6 var(--font-body);opacity:.8;max-width:66ch">${L(p.summary)}</p>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">${(p.tags || []).map((t) => `<span class="tag tag-neutral">${t}</span>`).join('')}</div>
+          <div style="display:flex;gap:18px;margin-top:14px;font:400 13px/1 var(--font-body)">
+            ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener" class="quiet-link">${L(UI.liveSite)} ↗</a>` : ''}
+            ${p.source ? `<a href="${p.source}" target="_blank" rel="noopener" class="quiet-link">${L(UI.sourceCode)} ↗</a>` : ''}
+          </div>
+        </div>`).join('')}
+    </div>`;
+
   const skills = `
     <div style="display:flex;flex-direction:column;gap:14px">
       ${RESUME.skills.map((s) => `
@@ -328,9 +319,10 @@ function renderResume() {
 
   return `
   <div style="max-width:900px">
-    ${sectionHeader('07', L(UI.resumeTitle), dlBtn)}
+    ${sectionHeader('05', L(UI.resumeTitle), dlBtn)}
     ${band(L(UI.education), education, true, false)}
     ${band(L(UI.experience), roles, false, false)}
+    ${band(L(UI.projectsTitle), projects, false, false)}
     ${band(L(UI.skills), skills, false, false)}
     ${band(L(UI.awards), awards, false, false)}
     ${band(L(UI.activitiesTitle), activities, false, true)}
@@ -341,16 +333,16 @@ function renderAbout() {
   const paras = ABOUT.paras.map((p) => `<p style="margin:0 0 18px;font:400 19px/1.64 var(--font-body);text-wrap:pretty;max-width:58ch">${L(p)}</p>`).join('');
   return `
   <div style="max-width:960px">
-    ${sectionHeader('08', L(UI.aboutTitle))}
-    <div class="about-grid" style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start">
+    ${sectionHeader('06', L(UI.aboutTitle))}
+    <div class="about-grid" style="display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start">
       <div>
         ${paras}
       </div>
       <aside class="about-aside" style="border-left:2px solid var(--color-divider);padding-left:22px;display:flex;flex-direction:column;gap:22px">
-        <figure style="margin:0">
-          <img src="assets/portrait-2026.jpg" alt="Dinh Thai Tuan" loading="lazy" style="width:100%;height:auto;display:block">
-          <figcaption style="margin-top:8px;font:400 11px/1.5 var(--font-body);letter-spacing:.12em;text-transform:uppercase;opacity:.72">Hanoi, 2026</figcaption>
-        </figure>
+        <div class="portraits">
+          <img src="assets/portrait-garden.jpg" alt="Dinh Thai Tuan sitting among potted plants" width="840" height="1050">
+          <img src="assets/portrait-id.jpg" alt="ID photo of Dinh Thai Tuan" width="450" height="600" class="portrait-id">
+        </div>
         <div>
           <div style="font:400 10px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;opacity:.72;margin-bottom:10px">${L(UI.elsewhere)}</div>
           <div style="display:flex;flex-direction:column;gap:7px;font:400 13px/1.5 var(--font-body)">
@@ -368,29 +360,35 @@ function renderNext() {
   const { focus, todo, vision } = NEXT;
   const heading = (title) => `
     <h3 style="margin:52px 0 0;padding-bottom:10px;border-bottom:2px solid var(--color-divider);font-weight:400;font-size:25px;letter-spacing:.11em;text-transform:uppercase;font-family:var(--font-heading)">${title}</h3>`;
-  const due = (by) => by ? `<span style="flex:none;font:400 12.5px/1.4 var(--font-body);opacity:.72">${by}</span>` : '';
+  const due = (by) => by ? `<span class="hill-due">${by}</span>` : '';
 
   const focusBlock = focus ? `
-    <section style="padding:30px 32px;background:var(--color-surface);border-left:2px solid var(--color-accent)">
-      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px">
-        <span style="font:400 12px/1.4 var(--font-body);letter-spacing:.18em;text-transform:uppercase;color:var(--color-accent)">${L(UI.nextFocus)}</span>
+    <section class="hill">
+      <svg class="hill-slope" viewBox="0 0 900 340" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 340 V318 C 260 312 420 262 560 182 S 790 62 900 48 V340 Z"></path>
+      </svg>
+      <span class="hill-stone" aria-hidden="true"></span>
+      <div class="hill-text">
+        <span class="hill-kicker">${L(UI.nextFocus)}</span>
+        <div class="hill-title">${focus.title}</div>
+        ${focus.why ? `<p class="hill-why">${focus.why}</p>` : ''}
         ${due(focus.by)}
       </div>
-      <div style="font:400 clamp(30px,4vw,48px)/1.12 var(--font-heading);text-wrap:balance">${focus.title}</div>
-      ${focus.why ? `<p style="margin:16px 0 0;max-width:58ch;font:400 19px/1.62 var(--font-body);opacity:.85;text-wrap:pretty">${focus.why}</p>` : ''}
-      ${focus.img ? `<img src="${focus.img}" alt="" style="width:100%;height:auto;margin-top:24px">` : ''}
-    </section>` : '';
+    </section>
+    ${focus.img ? `<img src="${focus.img}" alt="" style="width:100%;height:auto;margin-top:24px">` : ''}` : '';
 
-  // Open items first; finished ones sink to the bottom, struck through.
+  // Open items first; finished ones sink to the end, struck through.
+  const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii'];
   const ordered = todo.filter((t) => !t.done).concat(todo.filter((t) => t.done));
-  const todoBlock = todo.length ? heading(L(UI.nextTodo)) + ordered.map((t) => `
-    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid var(--color-divider)${t.done ? ';opacity:.72' : ''}">
-      <div>
-        <div style="font:600 21px/1.3 var(--font-heading)${t.done ? ';text-decoration:line-through' : ''}">${t.title}</div>
-        ${t.note ? `<div style="font:400 16px/1.55 var(--font-body);opacity:.75;margin-top:4px;max-width:58ch">${t.note}</div>` : ''}
-      </div>
-      ${due(t.done ? L(UI.nextDone) : t.by)}
-    </div>`).join('') : '';
+  const todoBlock = todo.length ? heading(L(UI.nextTodo)) + `
+    <div class="stones">${ordered.map((t, i) => `
+      <div class="stone${t.done ? ' done' : ''}">
+        <span class="stone-num">${ROMAN[i] || i + 1}</span>
+        <div class="stone-title">${t.title}</div>
+        ${t.note ? `<div class="stone-note">${t.note}</div>` : ''}
+        ${due(t.done ? L(UI.nextDone) : t.by)}
+      </div>`).join('')}
+    </div>` : '';
 
   const visionBlock = vision.length ? heading(L(UI.nextVision)) + `
     <div class="vision-board">${vision.map((v) => `
@@ -402,7 +400,7 @@ function renderNext() {
 
   return `
   <div style="max-width:900px">
-    ${sectionHeader('09', L(UI.nextTitle))}
+    ${sectionHeader('07', L(UI.nextTitle))}
     ${focusBlock + todoBlock + visionBlock || emptyState()}
   </div>`;
 }
@@ -415,7 +413,7 @@ function renderSearch() {
     .concat(POSTS.filter((p) => hit(L(p.title)) || hit(L(p.excerpt)) || hit(p.tags.join(' ')))
       .map((p) => ({ kind: L(UI.kindPost), title: L(p.title), excerpt: L(p.excerpt), href: `#/blog/${p.slug}`, from: 'blog' })))
     .concat(PROJECTS.filter((p) => hit(L(p.title)) || hit(L(p.summary)) || hit((p.tags || []).join(' ')))
-      .map((p) => ({ kind: L(UI.kindProject), title: L(p.title), excerpt: L(p.summary), href: '#/projects' })))
+      .map((p) => ({ kind: L(UI.kindProject), title: L(p.title), excerpt: L(p.summary), href: '#/resume' })))
     .concat(MATERIALS.reduce((acc, g) => acc.concat(g.items.filter((m) => hit(m.title) || hit(m.ref) || hit(m.note))
       .map((m) => ({ kind: g.name, title: m.title, excerpt: m.ref + ' · ' + m.formats, href: '#/materials' }))), []));
 
@@ -573,8 +571,6 @@ function render() {
   else if (state.doc) html = renderPost(state.doc);
   else if (state.page === 'home') html = renderHome();
   else if (state.page === 'blog') html = renderBlog();
-  else if (state.page === 'notes') html = renderReserved('03', L(UI.notesTitle));
-  else if (state.page === 'projects') html = renderProjects();
   else if (state.page === 'publications') html = renderPublications();
   else if (state.page === 'materials') html = renderMaterials();
   else if (state.page === 'resume') html = renderResume();
