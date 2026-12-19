@@ -157,7 +157,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'nhat-nac-thien-kim', date: '2026-05-29', read: '1 min read', tags: ['poetry', 'tiếng việt'],
+    slug: 'nhat-nac-thien-kim', archived: true, date: '2026-05-29', read: '1 min read', tags: ['poetry', 'tiếng việt'],
     title: 'Nhất nặc thiên kim',
     excerpt: 'Ai buôn nỗi nhớ nỗi lòng / Ai mua ai bán, người mong kẻ cần',
     body: [
@@ -325,7 +325,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'tram-dau-phuong', date: '2024-04-10', read: '1 min read', tags: ['poetry', 'tiếng việt'],
+    slug: 'tram-dau-phuong', archived: true, date: '2024-04-10', read: '1 min read', tags: ['poetry', 'tiếng việt'],
     title: 'Trâm Đầu Phượng',
     excerpt: 'Tay xinh gửi rượu hoàng đằng, / Đầy thành xuân sắc, bền tường liễu xanh.',
     body: [
@@ -396,7 +396,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'live-free', date: '2023-08-25', read: '2 min read', tags: ['life', 'diary', 'music'],
+    slug: 'live-free', archived: true, date: '2023-08-25', read: '2 min read', tags: ['life', 'diary', 'music'],
     title: 'Live free',
     excerpt: 'It\'s part of our life that we need to sacrifice something to achieve something, but that\'s the thing.',
     body: [
@@ -436,7 +436,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'what-do-we-have-left', date: '2022-10-20', read: '2 min read', tags: ['life', 'diary'],
+    slug: 'what-do-we-have-left', archived: true, date: '2022-10-20', read: '2 min read', tags: ['life', 'diary'],
     title: 'What do we have left',
     excerpt: 'It\'s not about money, it\'s not about love, or anything else; it\'s about people and how they treat their lives.',
     body: [
@@ -470,7 +470,7 @@ const POSTS = [
       { p: 'Chúc thế giới những 20 tháng 10 sau sẽ không còn những "cô đơn".' }
     ]
   }
-];
+].filter((p) => !p.archived); // archived: true hides a post everywhere; remove the flag to bring it back
 
 const PUBS = [
   {
