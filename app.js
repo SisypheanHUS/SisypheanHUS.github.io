@@ -75,6 +75,8 @@ function renderHome() {
   <div style="max-width:1000px;position:relative">
     <p style="font:400 11px/1 var(--font-body);letter-spacing:.22em;text-transform:uppercase;color:var(--color-accent);margin:0 0 22px">${L(UI.homeKicker)}</p>
     <h1 style="margin:0 0 26px;font-weight:300;font-size:clamp(40px,5.6vw,80px);line-height:1.02;letter-spacing:.02em;text-transform:uppercase;max-width:17ch;font-family:var(--font-heading)">${L(HOME.headline)}</h1>
+    <div class="home-hero">
+    <div>
     <div style="display:flex;gap:16px;margin:0 0 28px;max-width:52ch">
       <div style="width:2px;background:var(--color-accent);flex:none"></div>
       <div>
@@ -83,9 +85,12 @@ function renderHome() {
       </div>
     </div>
     <p style="margin:0 0 30px;max-width:60ch;font:400 19px/1.62 var(--font-body);text-wrap:pretty;opacity:.85">${L(HOME.intro)}</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:44px">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
       <a href="#/blog" class="btn btn-primary">${L(UI.readWriting)}</a>
       <a href="#/resume" class="btn btn-secondary">${L(UI.seeResume)}</a>
+    </div>
+    </div>
+    <img src="assets/polaroid.webp" alt="Dinh Thai Tuan" width="720" height="1118" class="home-polaroid">
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));border-top:5px double var(--color-divider);border-bottom:5px double var(--color-divider)">${stats}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:44px;margin-top:52px">
@@ -362,7 +367,7 @@ function renderAbout() {
       </div>
       <aside class="about-aside" style="border-left:2px solid var(--color-divider);padding-left:22px;display:flex;flex-direction:column;gap:22px">
         <figure style="margin:0">
-          <img src="assets/portrait.jpeg" alt="Dinh Thai Tuan" loading="lazy" style="width:100%;height:auto;display:block">
+          <img src="assets/portrait-2026.jpg" alt="Dinh Thai Tuan" loading="lazy" style="width:100%;height:auto;display:block">
           <figcaption style="margin-top:8px;font:400 11px/1.5 var(--font-body);letter-spacing:.12em;text-transform:uppercase;opacity:.5">Hanoi, 2026</figcaption>
         </figure>
         <div>

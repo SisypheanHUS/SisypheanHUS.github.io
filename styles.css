@@ -162,6 +162,11 @@ a:hover { color: var(--color-accent-700); }
 }
 .chip.on { background: var(--color-accent); color: var(--color-bg); border-color: var(--color-accent); }
 
+/* — polaroid beside the intro on Home; drops below it when there is no room — */
+.home-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 36px 56px; margin-bottom: 52px; }
+.home-hero > div { flex: 1 1 420px; min-width: 0; }
+.home-polaroid { flex: none; width: 250px; height: auto; margin: 0 auto; transform: rotate(2.5deg); }
+
 /* — vision board on the Next page: photos keep their own proportions — */
 .vision-board { columns: 3 220px; column-gap: 14px; margin-top: 20px; }
 .vision-board figure { break-inside: avoid; margin-bottom: 18px; }
