@@ -28,27 +28,23 @@ const UI = {
   emptyTitle: 'Nothing here yet.',
   emptyBody: 'This section is held open. Send me what belongs here and I will set it in.',
   resumeTitle: 'Resume',
-  resumeIntro: 'Applied Mathematics graduate seeking an MPhil/Master\'s research position. Research interests lie in mathematical modelling and statistical learning for data-driven problems: deep learning and Bayesian inference for spectroscopy, epidemic dynamics and actuarial modelling, and quantitative methods in finance. Three first-author conference papers; complementary industry experience in alpha research and machine learning.',
   downloadPdf: 'Download PDF',
   education: 'Education',
   experience: 'Experience',
   skills: 'Skills',
   awards: 'Awards',
   aboutTitle: 'About',
-  interestsTitle: 'Outside the math',
   elsewhere: 'Elsewhere',
-  feedTitle: 'Feed',
   nextTitle: 'Next',
   nextFocus: 'The one that matters most now',
   nextTodo: 'Then',
   nextDone: 'Done',
   nextVision: 'Vision board',
-  feedIntro: 'Everything on this site in one chronological list — posts, notes, papers, talks.',
   resultsFor: 'Results for',
   results: 'results',
   noResults: 'Nothing matched. Try “alpha”, “SIS”, “Raman” or “PDE”.',
   builtWith: 'Set in Garamond. The stone goes back up tomorrow.',
-  flowerCredits: 'Blossom photographs',
+  flowerCredits: 'Flower photographs',
   commentsTitle: 'Comments',
   commentsEmpty: 'No comments yet. Say something.',
   commentsLoading: 'Loading…',
@@ -59,7 +55,6 @@ const UI = {
   commentSending: 'Posting…',
   commentFail: 'Could not post. Try again.',
   kindPost: 'Post',
-  kindPub: 'Paper',
   kindProject: 'Project',
   liveSite: 'Live site',
   sourceCode: 'Source',
@@ -76,8 +71,7 @@ const NAV = [
   { id: 'materials', num: '06', label: 'Materials' },
   { id: 'resume', num: '07', label: 'Resume' },
   { id: 'about', num: '08', label: 'About' },
-  { id: 'feed', num: '09', label: 'Feed' },
-  { id: 'next', num: '10', label: 'Next' }
+  { id: 'next', num: '09', label: 'Next' }
 ];
 
 /* The Next page. Parts left empty are not shown.
@@ -99,7 +93,7 @@ const NEXT = {
 
 const HOME = {
   headline: 'I write down what I am still figuring out.',
-  intro: 'Applied mathematics graduate in VNU-HUS, Hanoi, currently working as Junior Backend Developer, physics research at <span class="caps">IOP VAST</span>, with three first-author conference papers on Raman spectroscopy. This site is where I reflect on and criticize my own work, tell a few jokes and share whatever else I feel like writing about.',
+  intro: 'Applied mathematics graduate in VNU-HUS, physics research at <span class="caps">IOP VAST</span>. This site is where I reflect on and criticize my own work, tell a few jokes and share whatever.',
   stats: [
     { n: 'i', label: 'im not good at math' },
     { n: 'ii', label: 'im going for a master degree in germany for mathematics (hopefully)' },
@@ -762,18 +756,8 @@ const RESUME = {
 
 const ABOUT = {
   paras: [
-    'I am Tuan, an applied mathematics graduate in Hanoi, now working as a research assistant, a research consultant and a backend developer, and seeking an MPhil/Master\'s research position. Most of what I do outside work falls into two piles: probability and modelling on one side, and the daily practice of alpha research on the other. They turned out to be the same skill wearing different clothes, which I did not expect when I started.',
+    'I am Tuấn, an applied mathematics graduate in Hà Nội, now working as a research assistant, a research consultant, and currently working on myself. I will pursue a master\'s degree in mathematics in Germany in the near future.',
     'This site exists because I kept losing my own notes. Everything here is something I wrote for myself first: derivations I needed to get straight, guides I wrote after a forum thread got the same question five times, and a few posts that are honestly just diary entries with equations in them.',
     'If any of it is useful, take it. If any of it is wrong, tell me — that is the more valuable email of the two.'
-  ],
-  interests: [
-    { name: 'Applied mathematics', line: 'Probability, modelling, and the moment a messy real problem turns into a clean equation.' },
-    { name: 'Quant finance', line: 'Factor investing and alpha research. Two years in and still mostly curiosity.' },
-    { name: 'Piano', line: 'Practising badly and often. Good for the same patience research needs.' },
-    { name: 'Photography', line: 'Mostly Hanoi, mostly people, mostly in black and white.' },
-    { name: 'Anime', line: 'A long-running habit I have stopped apologising for.' },
-    { name: 'Gym', line: 'Progressive overload is the only optimisation problem I solve with my body.' },
-    { name: 'Books about anything', line: 'Genuinely anything on earth. Ask me what I am reading and you will get a strange answer.' },
-    { name: 'Touching grass', line: 'Walking around, being outside, talking to people who do not do mathematics.' }
   ]
 };

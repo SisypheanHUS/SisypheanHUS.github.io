@@ -1,21 +1,19 @@
-# Blossom Photographs
+# Flower Photographs
 
-The flowers scattered over the site are photographs from Wikimedia Commons, shot on black,
-keyed to transparency and re-encoded as WebP. Each cutout keeps the licence of its original.
+The flowers scattered over the site are photographs from Wikimedia Commons, cut out of their
+backgrounds, resized and re-encoded as WebP. Each cutout keeps the licence of its original.
+Lam tinh is Nemophila menziesii (baby blue eyes); hoa giấy is Bougainvillea.
 
 | File | Original | Author | Licence |
 |------|----------|--------|---------|
-| `apple-a.webp` | [Apple blossom Apfelblüte 05](https://commons.wikimedia.org/wiki/File:Apple_blossom_Apfelbl%C3%BCte_05.jpg) | Norbert Nagel | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-| `apple-b.webp` | [Apple blossom Apfelblüte 06](https://commons.wikimedia.org/wiki/File:Apple_blossom_Apfelbl%C3%BCte_06.jpg) | Norbert Nagel | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-| `cherry-a.webp` | [Prunus cerasus blossom am](https://commons.wikimedia.org/wiki/File:Prunus_cerasus_blossom_am.jpg) | AlMare | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-| `cherry-b.webp` | [Prunus cerasus blossom 1b](https://commons.wikimedia.org/wiki/File:Prunus_cerasus_blossom_1b.jpg) | Rainer Zenz | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-| `sloe.webp` | [Prunus spinosa](https://commons.wikimedia.org/wiki/File:Prunus_spinosa_(5601051637).jpg) | Phil Sangwell | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) |
-| `hawthorn.webp` | [Weißdornblüte Crataegus monogyna](https://commons.wikimedia.org/wiki/File:Wei%C3%9Fdornbl%C3%BCte_Crataegus_monogyna_-20220509-RM-104145.jpg) | Ermell | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| `magnolia.webp` | [Yulan Magnolia Magnolia denudata Flower](https://commons.wikimedia.org/wiki/File:Yulan_Magnolia_Magnolia_denudata_Flower.jpg) | Derek Ramsey (Ram-Man) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
-| `gypsophila.webp` | [Close-up of baby's breath (Gypsophila paniculata) flowers](https://commons.wikimedia.org/wiki/File:Close-up_of_baby%27s_breath_(Gypsophila_paniculata)_flowers.jpg) | Avenue | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
-| `hawthorn-b.webp` | [Crataegus](https://commons.wikimedia.org/wiki/File:Crataegus_(5560822907).jpg) | Ángel M. Felicísimo | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/) |
-| `magnolia-b.webp` | [Pristine magnolia (Unsplash)](https://commons.wikimedia.org/wiki/File:Pristine_magnolia_(Unsplash).jpg) | Quino Al | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
-| `cherry-leaf.webp` | [Cherry Bloosm](https://commons.wikimedia.org/wiki/File:Cherry_Bloosm.jpg) | Santosh R. Pathak | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `lam-tinh-a.webp` | [Nemophila-menziesii-20080330](https://commons.wikimedia.org/wiki/File:Nemophila-menziesii-20080330.JPG) | Miwasatoshi | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `lam-tinh-b.webp` | [Nemophila in Ochiai park - 3](https://commons.wikimedia.org/wiki/File:Nemophila_in_Ochiai_park_-_3.jpg) | KKPCW (Kyu3) | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `lam-tinh-c.webp` | [Nemophila menziesii](https://commons.wikimedia.org/wiki/File:Nemophila_menziesii.jpg) | Sureshbup | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| `lam-tinh-d.webp` | [Baby Blue Eyes o](https://commons.wikimedia.org/wiki/File:Baby_Blue_Eyes_o.jpg) | Cliff Hutson | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/) |
+| `lam-tinh-e.webp` | [Baby Blue Eyes (203216239)](https://commons.wikimedia.org/wiki/File:Baby_Blue_Eyes_(203216239).jpeg) | Terry Lucas | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| `hoa-giay-a.webp` | [Bougainvillea 01](https://commons.wikimedia.org/wiki/File:Bougainvillea_01.jpg) | Indrajit Das | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `hoa-giay-b.webp` | [Bougainvillea glabra near King Hussain Airport Aqaba 04](https://commons.wikimedia.org/wiki/File:Bougainvillea_glabra_near_King_Hussain_Airport_Aqaba_04.jpg) | Sidrat al-Muntaha | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
+| `hoa-giay-c.webp` | [Pink paperflowers (Bougainvillea glabra)](https://commons.wikimedia.org/wiki/File:Pink_paperflowers_(Bougainvillea_glabra).jpg) | Vitaium | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) |
 
 ## Related
 

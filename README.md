@@ -10,7 +10,7 @@ Bilingual (EN/VI) personal website of Dinh Thai Tuan, served at
 | Framework | None — static HTML + vanilla JS, hash routing |
 | Content | `data.js` (all EN/VI strings) |
 | Rendering | `app.js` (templates per section) |
-| Styles | `styles.css` (Modernist tokens, cold-black palette) |
+| Styles | `styles.css` (Modernist tokens, pale-sky blue palette) |
 | Math | KaTeX 0.16.9 via CDN |
 | Fonts | Cormorant Garamond + EB Garamond (Google Fonts, Vietnamese subset) |
 | Comments | `comments/` — Cloudflare Worker + D1, no accounts (see below) |
@@ -21,7 +21,7 @@ Bilingual (EN/VI) personal website of Dinh Thai Tuan, served at
 All content lives in `data.js` — posts (`POSTS`), publications (`PUBS`),
 reading list (`MATERIALS`), resume (`RESUME`), about (`ABOUT`). Every user-facing
 string is an `{ en, vi }` pair. Add a post by appending to `POSTS`; the blog,
-home "Latest writing", feed, and search pick it up automatically.
+home "Latest writing" and search pick it up automatically.
 
 ## Local preview
 
