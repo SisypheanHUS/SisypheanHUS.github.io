@@ -151,7 +151,7 @@ const POSTS = [
       { p: 'Tôi cũng mong chị ấy sẽ biết quan tâm tới bản thân hơn, giữ gìn sức khỏe của mình hơn. Tôi nghĩ chị ấy cũng đang làm điều đó, tuy có vẻ chưa được tốt lắm, ít nhất là từ góc độ của tôi. Tôi mong rằng trong lúc đi tìm những thứ mình muốn và mơ ước, chị ấy cũng không quên để ý tới bản thân mình hơn một tí.' },
       { p: 'Đó là những gì tôi muốn nhắn gửi. Hãy bình an nhé.' },
       { p: 'Hôm nay chỉ vậy thôi.' },
-      { p: 'Cảm ơn Huế. Cảm ơn một người, và thêm một người nữa cũng ở Huế, đã giúp tôi nhận ra những điều này.' },
+      { p: 'Cảm ơn Huế, và cảm ơn một người cũng ở Huế, đã giúp tôi nhận ra những điều này.' },
       { p: 'Em cảm ơn.' },
       { pair: [
         { img: 'assets/hue-2026/meo.jpg', cap: 'Lúc gặp con mèo này, chị ấy bảo: “Ê, con mèo này hiền lắm, bế nó đi.” Rồi chị ấy nghịch, nó chạy đi mất. Chạy đi đâu rồi thì tôi không nhớ lắm.' },
