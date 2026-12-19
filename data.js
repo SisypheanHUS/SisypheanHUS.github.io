@@ -134,9 +134,9 @@ const POSTS = [
       ] },
       { pair: [
         { img: 'assets/hue-2026/bo-con.jpg', cap: 'KOI Thé, một chỗ mà tôi từng đến với một người rất quan trọng.' },
-        { img: 'assets/hue-2026/pamed.jpg', cap: 'Một cửa hàng thời trang y tế trên đường Hai Bà Trưng.' }
+        { img: 'assets/hue-2026/pamed.jpg', cap: 'Nơi chị ấy từng làm việc.' }
       ] },
-      { img: 'assets/hue-2026/cong-truong.jpg', cap: 'Cổng Trường Đại học Y Dược Huế.' },
+      { img: 'assets/hue-2026/cong-truong.jpg', cap: 'Guess why I’m here.' },
       { p: 'Ngay trước khi viết bài này, tôi cũng vừa sửa xong bản thảo bài báo khoa học mình viết gần đây, theo các nhận xét phản biện. Tôi đã đặt được một phòng trọ mới, một chỗ mà tôi nghĩ sẽ phù hợp hơn với những dự định sắp tới. Về Hà Nội, tôi sẽ báo với cô chủ nhà và chuyển đi. Tôi sẽ lên Viện Hàn lâm gặp thầy, và tiếp tục bài báo tiếp theo mà mình còn đang viết dở. Tôi sẽ quay lại phòng gym và chăm lo cho sức khỏe của mình nhiều hơn. Một người bạn từng nói với tôi rằng tôi nên học cách yêu bản thân, học cách thấy đủ từ tận trong lòng mình thay vì đi tìm điều đó ở người khác. Có lẽ học nấu ăn cũng là một cách như vậy. Đó là một điều khá hay mà tôi đã bỏ lỡ. Thật ra tôi biết nấu chứ, chỉ là chưa ngon lắm thôi.' },
       { img: 'assets/hue-2026/sala.jpg', cap: 'Bữa trưa ở quán chay Sala, cạnh hồ nước.' },
       { pair: [
@@ -145,7 +145,7 @@ const POSTS = [
       ] },
       { p: 'Sắp tới tôi sẽ ở cùng Mạnh, một người bạn mà dạo gần đây, chẳng hiểu sao, hai đứa nói chuyện với nhau rất nhiều. Tôi quý cậu ấy hơn bao giờ hết. Hôm trước đi chơi với chị, tôi có dịp thử bắn cung và thấy rất thích. Về Hà Nội, tôi sẽ tìm một chỗ để tập. Chắc sẽ hay lắm. Nhiều điều còn dang dở thật, nhưng cũng thật nhiều điều đáng mong chờ. Tôi mong chín tháng còn lại ở Việt Nam sẽ thật trọn vẹn, và tôi sẽ dành được nhiều thời gian nhất có thể cho những người mình thương yêu.' },
       { p: 'Tôi đã đến Huế để gặp một người mà đã lâu rồi tôi chưa có cơ hội gặp, và rất muốn gặp. Có vẻ như cuộc gặp ấy cũng không được suôn sẻ cho lắm. Nhưng tôi mong là chị ấy cũng đã có một ngày đi chơi vui vẻ với tôi. Gặp được chị ấy, tôi thấy an tâm phần nào về những điều còn bộn bề trong mình. Tôi mong chị ấy sẽ luôn bình an, vui vẻ, mạnh khỏe, có thật nhiều hạnh phúc và luôn gặp được nhiều may mắn. Tôi cũng mong chị ấy sẽ biết quan tâm tới bản thân hơn, giữ gìn sức khỏe của mình hơn. Tôi nghĩ chị ấy cũng đang làm điều đó, tuy có vẻ chưa được tốt lắm, ít nhất là từ góc độ của tôi. Tôi mong rằng trong lúc đi tìm những thứ mình muốn và mơ ước, chị ấy cũng không quên để ý tới bản thân mình hơn một tí. Đó là những gì tôi muốn nhắn gửi. Hãy bình an nhé.' },
-      { img: 'assets/hue-2026/mu-bao-hiem.jpg', cap: 'Chiếc mũ bảo hiểm viền ca rô, nhìn từ phía sau.' },
+      { img: 'assets/hue-2026/mu-bao-hiem.jpg', cap: 'Chị ấy đây nè.' },
       { p: 'Hôm nay chỉ vậy thôi. Cảm ơn Huế, và cảm ơn một người cũng ở Huế, đã giúp tôi nhận ra những điều này. Em cảm ơn.' },
       { pair: [
         { img: 'assets/hue-2026/meo.jpg', cap: 'Lúc gặp con mèo này, chị ấy bảo: “Ê, con mèo này hiền lắm, bế nó đi.” Rồi chị ấy nghịch, nó chạy đi mất. Chạy đi đâu rồi thì tôi không nhớ lắm.' },
