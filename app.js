@@ -66,25 +66,25 @@ function renderHome() {
     </a>`).join('');
 
   const stats = HOME.stats.map((s) => `
-    <div style="display:flex;flex-direction:column;gap:10px;padding:26px 24px 28px;border-left:1px solid color-mix(in srgb, var(--color-text) 18%, transparent)">
+    <div style="display:flex;flex-direction:column;gap:8px;padding:16px 22px 18px;border-left:1px solid color-mix(in srgb, var(--color-text) 18%, transparent)">
       <div style="font:400 15px/1 var(--font-heading);letter-spacing:.3em;text-transform:uppercase;color:var(--color-accent)">${s.n}</div>
       <div style="font:300 italic 23px/1.32 var(--font-heading);text-wrap:pretty">${L(s.label)}</div>
     </div>`).join('');
 
   return `
-  <div style="max-width:1000px;position:relative">
-    <p style="font:400 11px/1 var(--font-body);letter-spacing:.22em;text-transform:uppercase;color:var(--color-accent);margin:0 0 22px">${L(UI.homeKicker)}</p>
-    <h1 style="margin:0 0 26px;font-weight:300;font-size:clamp(40px,5.6vw,80px);line-height:1.02;letter-spacing:.02em;text-transform:uppercase;max-width:17ch;font-family:var(--font-heading)">${L(HOME.headline)}</h1>
+  <div style="max-width:1180px;position:relative">
     <div class="home-hero">
     <div>
-    <div style="display:flex;gap:16px;margin:0 0 28px;max-width:52ch">
+    <p style="font:400 11px/1.4 var(--font-body);letter-spacing:.22em;text-transform:uppercase;color:var(--color-accent);margin:0 0 16px">${L(UI.homeKicker)}</p>
+    <h1 style="margin:0 0 22px;font-weight:300;font-size:clamp(38px,4.5vw,66px);line-height:1.02;letter-spacing:.02em;text-transform:uppercase;text-wrap:balance;font-family:var(--font-heading)">${L(HOME.headline)}</h1>
+    <div style="display:flex;gap:16px;margin:0 0 18px;max-width:52ch">
       <div style="width:2px;background:var(--color-accent);flex:none"></div>
       <div>
         <p style="margin:0;font:300 italic 25px/1.35 var(--font-heading)">${L(UI.epigraph)}</p>
         <p style="margin:6px 0 0;font:400 11px/1.4 var(--font-body);letter-spacing:.14em;text-transform:uppercase;opacity:.72">${L(UI.epigraphSource)}</p>
       </div>
     </div>
-    <p style="margin:0 0 30px;max-width:60ch;font:400 19px/1.62 var(--font-body);text-wrap:pretty;opacity:.85">${L(HOME.intro)}</p>
+    <p style="margin:0 0 22px;max-width:60ch;font:400 19px/1.55 var(--font-body);text-wrap:pretty;opacity:.85">${L(HOME.intro)}</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <a href="#/blog" class="btn btn-primary">${L(UI.readWriting)}</a>
       <a href="#/resume" class="btn btn-secondary">${L(UI.seeResume)}</a>
@@ -93,14 +93,14 @@ function renderHome() {
     <img src="assets/polaroid.webp" alt="Dinh Thai Tuan" width="720" height="1118" class="home-polaroid">
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));border-top:5px double var(--color-divider);border-bottom:5px double var(--color-divider)">${stats}</div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:44px;margin-top:52px">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:36px 44px;margin-top:34px">
       <section>
         <div style="display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--color-divider);padding-bottom:10px;margin-bottom:6px">
           <h3 style="margin:0;font-weight:400;font-size:25px;letter-spacing:.11em;text-transform:uppercase;font-family:var(--font-heading)">${L(UI.nowTitle)}</h3>
           <span style="margin-left:auto;font:400 10px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;opacity:.72">2026</span>
         </div>
         ${nowRows}
-        <div style="display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--color-divider);padding-bottom:10px;margin:44px 0 6px">
+        <div style="display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--color-divider);padding-bottom:10px;margin:30px 0 6px">
           <h3 style="margin:0;font-weight:400;font-size:25px;letter-spacing:.11em;text-transform:uppercase;font-family:var(--font-heading)">${L(UI.readingTitle)}</h3>
         </div>
         ${readingRows}

@@ -27,13 +27,13 @@ const FLOWERS = (() => {
     { w: 230, pos: 'right:215px;top:10px' },
     { w: 170, pos: 'right:150px;top:290px', deep: true },
     { w: 130, pos: 'left:-30px;top:-20px', deep: true },
-    { w: 190, pos: 'right:-95px;top:26%' },
+    { w: 190, pos: 'right:-125px;top:26%' },
     { w: 150, pos: 'left:20px;top:36%', deep: true },
-    { w: 210, pos: 'right:-110px;top:48%' },
+    { w: 210, pos: 'right:-140px;top:48%' },
     { w: 150, pos: 'left:-40px;top:62%', deep: true },
-    { w: 200, pos: 'right:-100px;top:72%' },
+    { w: 200, pos: 'right:-140px;top:72%' },
     { w: 260, pos: 'right:-30px;bottom:-110px' },
-    { w: 180, pos: 'left:-95px;bottom:-60px' },
+    { w: 180, pos: 'left:-135px;bottom:-70px' },
     { w: 140, pos: 'right:380px;bottom:120px', deep: true }
   ];
 

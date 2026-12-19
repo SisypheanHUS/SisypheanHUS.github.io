@@ -151,7 +151,7 @@ a:hover { color: var(--color-pink); }
 .chip.on { background: var(--color-accent); color: var(--color-bg); border-color: var(--color-accent); }
 
 /* — polaroid beside the intro on Home; drops below it when there is no room — */
-.home-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 36px 56px; margin-bottom: 52px; }
+.home-hero { display: flex; flex-wrap: wrap; align-items: center; gap: 28px 56px; margin-bottom: 34px; }
 .home-hero > div { flex: 1 1 420px; min-width: 0; }
 .home-polaroid { flex: none; width: 250px; height: auto; margin: 0 auto; transform: rotate(2.5deg); filter: drop-shadow(0 10px 22px rgb(16 32 58 / .28)); }
 
@@ -185,6 +185,9 @@ a:hover { color: var(--color-pink); }
 .stone-title { margin-top: 12px; font: italic 400 25px/1.28 var(--font-heading); text-wrap: balance; }
 .stone-note { margin-top: 6px; font: 400 16px/1.5 var(--font-body); opacity: .8; }
 .stone.done .stone-title { text-decoration: line-through; opacity: .72; }
+
+/* — Home is dense, so it sits closer to the header — */
+#view:has(.home-hero) { padding-top: 32px; padding-bottom: 56px; }
 
 /* — vision board on the Next page: photos keep their own proportions — */
 .vision-board { columns: 3 220px; column-gap: 14px; margin-top: 20px; }
