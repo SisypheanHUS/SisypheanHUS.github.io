@@ -418,7 +418,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'nhin-thau-trai-tim', date: '2023-02-27', read: '1 min read', tags: ['books', 'murakami', 'tiếng việt'],
+    slug: 'nhin-thau-trai-tim', archived: true, date: '2023-02-27', read: '1 min read', tags: ['books', 'murakami', 'tiếng việt'],
     title: 'Nhìn thấu trái tim',
     excerpt: 'Nhưng dù có hiểu nhau thế nào, dù có yêu say đắm thế nào đi nữa thì tôi e rằng, nhìn thấu trái tim người khác là điều không thể.',
     body: [
