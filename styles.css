@@ -2,37 +2,14 @@
    bougainvillea pink on hover. Scales run light (100) → dark (900). */
 :root {
   color-scheme: light;
-  --base-bg: #f3f8fe; --base-surface: #e4effb; --color-text: #10203a;
-  --base-accent: #1f5fc4; --color-pink: #c2185b;
+  --color-bg: #f3f8fe; --color-surface: #e4effb; --color-text: #10203a;
+  --color-accent: #1f5fc4; --color-pink: #c2185b;
   --color-divider: color-mix(in srgb, #1f5fc4 32%, transparent);
-  --base-neutral-100: #dfe9f5; --base-neutral-800: #2b3d57;
-  --base-accent-100: #d8e7fb; --base-accent-400: #6d9fe6; --base-accent-600: #174c9f;
-  --base-accent-700: #174c9f; --base-accent-800: #123d82;
+  --color-neutral-100: #dfe9f5; --color-neutral-800: #2b3d57;
+  --color-accent-100: #d8e7fb; --color-accent-400: #6d9fe6; --color-accent-600: #174c9f;
+  --color-accent-700: #174c9f; --color-accent-800: #123d82;
   --font-heading: "Cormorant Garamond", Georgia, serif;
   --font-body: "EB Garamond", Georgia, serif;
-}
-
-/* Scroll roll: app.js sets --roll from 0 (top of the page) to 1 (bottom). The accents take the base
-   colours above and turn their hue up to 55°, blue → violet; the pale ground is mixed towards lavender
-   instead, because turning the hue of a near-white comes out pink. Text and dividers never move.
-   Browsers without relative colours keep the base accents. */
-:root {
-  --turn: calc(var(--roll, 0) * 55);
-  --dusk: calc(var(--roll, 0) * 100%);
-  --color-bg: color-mix(in srgb, #f4f1ff var(--dusk), var(--base-bg)); --color-surface: color-mix(in srgb, #e8e3fc var(--dusk), var(--base-surface)); --color-accent: var(--base-accent);
-  --color-neutral-100: var(--base-neutral-100); --color-neutral-800: var(--base-neutral-800);
-  --color-accent-100: color-mix(in srgb, #e2dcfb var(--dusk), var(--base-accent-100)); --color-accent-400: var(--base-accent-400);
-  --color-accent-600: var(--base-accent-600); --color-accent-700: var(--base-accent-700);
-  --color-accent-800: var(--base-accent-800);
-}
-@supports (color: oklch(from red l c h)) {
-  :root {
-    --color-accent: oklch(from var(--base-accent) l c calc(h + var(--turn)));
-    --color-accent-400: oklch(from var(--base-accent-400) l c calc(h + var(--turn)));
-    --color-accent-600: oklch(from var(--base-accent-600) l c calc(h + var(--turn)));
-    --color-accent-700: oklch(from var(--base-accent-700) l c calc(h + var(--turn)));
-    --color-accent-800: oklch(from var(--base-accent-800) l c calc(h + var(--turn)));
-  }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
