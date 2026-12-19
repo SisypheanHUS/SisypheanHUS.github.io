@@ -102,6 +102,36 @@ const HOME = {
 
 const POSTS = [
   {
+    slug: 'dung-lai-o-hue', date: '2026-12-20', read: '6 min read', tags: ['life', 'diary', 'huế', 'tiếng việt'],
+    title: 'Dừng lại ở Huế',
+    excerpt: 'Đến Huế khiến tôi dừng lại một chút, chậm lại một chút, và nhìn lại bản thân đôi điều.',
+    body: [
+      { p: 'Huế, ngày 20 tháng 12 năm 2026' },
+      { p: 'Cảm xúc hiện tại của tôi khá hỗn loạn. Tôi cũng không biết mình đang nghĩ gì nữa.' },
+      { p: 'Hai ngày vừa qua với tôi thật sự rất dài. Có thể với người khác thì nó ngắn thôi, nhưng với tôi thì dài lắm. Hai ngày ấy khiến tôi nghĩ lại rất nhiều về những dự định sắp tới, và về cách mình sẽ thực hiện chúng. Tôi thấy may mắn vì mình đã đến đây.' },
+      { p: 'Trước đó, mỗi khi nghĩ về những việc định làm, tôi vẫn chưa thật sự chắc chắn về một vài điều. Tôi biết nếu chọn một hướng thì mình sẽ làm gì với nó. Nhưng tôi không biết mình sẽ chọn hướng nào để đi tiếp trên hành trình của mình. Tôi không biết mình may mắn hay đen đủi, vì mình có quá nhiều lựa chọn. Tôi có thể ở lại Việt Nam làm việc cho một công ty rất tốt, có thể học thạc sĩ ở Viện Hàn lâm, có thể đi nước ngoài, hoặc có thể sống một cuộc đời bình yên ở quê. Tôi tin tất cả những con đường ấy đều tốt. Có thể con đường này nhiều tiền hơn con đường kia, nhưng tôi nghĩ không có con đường nào thật sự tốt hơn con đường nào cả.' },
+      { p: 'Thứ làm tôi phân vân luôn là một thứ khác: tôi sẽ làm gì với những điều xảy ra sau đó, và điều gì sẽ khiến tôi không phải hối hận. Tôi luôn sống và cố gắng hết mình để không phải hối hận, nhưng tôi chưa bao giờ tìm được một câu trả lời trọn vẹn cho những câu hỏi của mình. Những gì tôi đã làm, đang làm và sẽ làm luôn đến một cách rất tình cờ và hỗn loạn. Vậy mà khi nhìn lại, chẳng có gì thật sự khiến tôi hối hận cả. Có chăng là một vài điều, nhưng tôi nghĩ vài năm nữa nhìn lại thì cũng sẽ không còn.' },
+      { p: 'Trước đây là vậy. Còn dạo gần đây, tôi thật sự hối hận vì một vài chuyện đã xảy ra, những chuyện mà chính sai lầm của tôi đã để chúng xảy ra. Tôi nghĩ mình cần thay đổi rất nhiều trong cách nhìn nhận và tiếp cận vấn đề. Tôi không thể sống như thế này được nữa.' },
+      { p: 'Gần đây tôi nhận ra mình đang bị hết lửa. Tôi không còn nhiều động lực để làm những điều mình muốn, vì tôi thấy ổn rồi, thấy như thế này là đủ. Tôi từng thấy ổn với điều đó chứ. Tôi cũng chẳng thấy có gì sai, sau một quãng thời gian đã cố gắng rất nhiều, đã hy sinh rất nhiều sức khỏe, thời gian, các mối quan hệ và những trải nghiệm của mình. Tôi nghĩ mình cũng xứng đáng có một chút thời gian nghỉ. Nhưng có vẻ sự nghỉ ngơi ấy đã hơi quá đà, và phần nào khiến tôi thay đổi cách mình làm một vài thứ. Tôi biết mình không thể cứ thế này mãi, và tôi cần làm mọi thứ tốt hơn những gì đang làm, cho những điều sắp đến.' },
+      { p: 'Tôi nghĩ mình thật sự phải lớn lên thôi. Tôi sẽ phải lý trí hơn và có trách nhiệm hơn với những quyết định của mình.' },
+      { p: 'Sắp tới, tôi sẽ dành thời gian cho những dự định cá nhân một cách nghiêm túc hơn: học tiếng Đức, học tiếng Anh, học toán. Thật sự ngồi xuống và làm những việc đó. Có lẽ tôi cũng sẽ đi đây đi đó nhiều hơn: đi trekking, leo núi, thử những thứ mình hứng thú như bắn cung, kiếm đạo, bắn súng. Đó là những điều tôi đã luôn không cho phép mình làm, vì một phần trong tôi thấy bản thân không xứng đáng với chúng. Tôi thấy mình cố gắng chưa đủ nhiều.' },
+      { p: 'Tôi cũng sẽ nghĩ nhiều hơn về những việc mình sẽ làm ở Đức, và về một tương lai xa hơn. Tôi biết mình sẽ làm gì ở đó chứ. Tôi sẽ học thạc sĩ. Trong thời gian ấy, tôi sẽ tìm một công việc working student, một dạng thực tập để kiếm tiền. Nếu không thì tôi có thể làm trợ giảng cho giáo sư, hoặc làm tạp vụ. Tôi tin mình có thể tìm được việc ở đó. Sau hai năm, nếu được, tôi có thể học lên tiến sĩ. Tất nhiên sau hai năm, mọi thứ sẽ khác đi nhiều, nhưng tôi nghĩ đó cũng là một lựa chọn khôn ngoan. Tôi có thể xin việc và ở lại để lấy quốc tịch, có thể sang một nước khác ở châu Âu để học tiến sĩ, hoặc có thể về Việt Nam. Tôi có rất nhiều thứ có thể làm. Nhưng tất cả đều xoay quanh việc tôi nghiêm túc đến đâu với những điều mình định làm.' },
+      { p: 'Thật ra, hướng khả thi nhất tôi nghĩ đến là làm actuary ở các ngân hàng tại Đức, vì tôi định học toán kinh tế, và đó có thể xem là hướng đi ổn định nhất tôi có thể chọn lúc này. Tất nhiên mọi thứ rồi sẽ thay đổi nhiều, nên tôi nghĩ cứ để mọi thứ trôi đi thôi. Tôi sẽ cố nắm bắt mọi cơ hội đến với mình bằng cách chuẩn bị hành trang thật sẵn sàng. Tôi tin mọi thứ rồi sẽ ổn, với tất cả những người đang ở bên tôi lúc này, và với tất cả những gì tôi đang có trong bản thân mình.' },
+      { p: 'Đến Huế khiến tôi dừng lại một chút, chậm lại một chút, và nhìn lại bản thân đôi điều. Có lẽ chuyến đi đã cho tôi một cơ hội để thở, để nhặt lại từng mảnh suy nghĩ đã tản lạc khắp nơi mà tôi không hề nhận ra. Những điều đã nhận ra từ trước, tôi cũng gom góp lại và biến chúng thành của mình. Tôi cũng nhìn thấy được một vài điều thật sự quan trọng với mình: những con người, những lựa chọn mà tôi nên nghĩ về chúng nghiêm túc hơn, và có trách nhiệm hơn.' },
+      { p: 'Tôi nhận ra rằng bấy lâu nay, mình đã thu mình trong một lớp vỏ bọc quá lâu. Điều đó phần nào khiến tôi bỏ lỡ nhiều trải nghiệm, và cũng khiến mình chậm trưởng thành hơn. Nhưng lúc này, tôi đang có một niềm tin rất tích cực vào những gì sắp đến.' },
+      { h: 'Ngay khi về nhà, viết tiếp', id: 'hue-ve-nha' },
+      { p: 'Vừa trở về, tôi cũng vừa sửa xong bản thảo bài báo khoa học mình viết gần đây, theo các nhận xét phản biện.' },
+      { p: 'Tôi đã đặt được một phòng trọ mới, một chỗ mà tôi nghĩ sẽ phù hợp hơn với những dự định sắp tới. Về Hà Nội, tôi sẽ báo với cô chủ nhà và chuyển đi. Tôi sẽ lên Viện Hàn lâm gặp thầy, và tiếp tục bài báo tiếp theo mà mình còn đang viết dở. Tôi sẽ quay lại phòng gym và chăm lo cho sức khỏe của mình nhiều hơn.' },
+      { p: 'Một người bạn từng nói với tôi rằng tôi nên học cách yêu bản thân, học cách thấy đủ từ tận trong lòng mình thay vì đi tìm điều đó ở người khác. Có lẽ học nấu ăn cũng là một cách như vậy. Đó là một điều khá hay mà tôi đã bỏ lỡ. Thật ra tôi biết nấu chứ, chỉ là chưa ngon lắm thôi.' },
+      { p: 'Sắp tới tôi sẽ ở cùng Mạnh, một người bạn mà dạo gần đây, chẳng hiểu sao, hai đứa nói chuyện với nhau rất nhiều. Tôi quý cậu ấy hơn bao giờ hết.' },
+      { p: 'Hôm trước đi chơi với chị, tôi có dịp thử bắn cung và thấy rất thích. Về Hà Nội, tôi sẽ tìm một chỗ để tập. Chắc sẽ hay lắm.' },
+      { p: 'Nhiều điều còn dang dở thật, nhưng cũng thật nhiều điều đáng mong chờ. Tôi mong chín tháng còn lại ở Việt Nam sẽ thật trọn vẹn, và tôi sẽ dành được nhiều thời gian nhất có thể cho những người mình thương yêu.' },
+      { p: 'Hôm nay chỉ vậy thôi.' },
+      { p: 'Cảm ơn Huế. Cảm ơn một người, và thêm một người nữa cũng ở Huế, đã giúp tôi nhận ra những điều này.' },
+      { p: 'Em cảm ơn.' }
+    ]
+  },
+  {
     slug: 'tu-hang-ghe-cuoi-cung', date: '2026-09-10', read: '3 min read', tags: ['life', 'essay', 'tiếng việt'],
     title: 'Từ hàng ghế cuối cùng',
     excerpt: 'Hàng ghế cuối cùng, về bản chất, là một hàng ghế không được mấy ai chọn. Ấy vậy mà nó cũng có cho riêng mình vài ưu điểm mà ít người để ý.',
