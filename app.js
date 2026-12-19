@@ -1,5 +1,5 @@
 /* Renderer + hash router. Routes: #/ #/blog #/blog/:slug #/notes #/projects
-   #/publications #/materials #/resume #/about #/feed. Hashes that do not
+   #/publications #/materials #/resume #/about #/feed #/next. Hashes that do not
    start with "#/" are in-page anchors (post TOC) and are ignored here. */
 
 const state = {
@@ -399,6 +399,49 @@ function renderFeed() {
   </div>`;
 }
 
+function renderNext() {
+  const { focus, todo, vision } = NEXT;
+  const heading = (title) => `
+    <h3 style="margin:52px 0 0;padding-bottom:10px;border-bottom:2px solid var(--color-divider);font-weight:400;font-size:25px;letter-spacing:.11em;text-transform:uppercase;font-family:var(--font-heading)">${title}</h3>`;
+  const due = (by) => by ? `<span style="flex:none;font:400 12.5px/1.4 var(--font-body);opacity:.6">${by}</span>` : '';
+
+  const focusBlock = focus ? `
+    <section style="padding:30px 32px;background:var(--color-surface);border-left:2px solid var(--color-accent)">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:18px">
+        <span style="font:400 12px/1.4 var(--font-body);letter-spacing:.18em;text-transform:uppercase;color:var(--color-accent)">${L(UI.nextFocus)}</span>
+        ${due(focus.by)}
+      </div>
+      <div style="font:400 clamp(30px,4vw,48px)/1.12 var(--font-heading);text-wrap:balance">${focus.title}</div>
+      ${focus.why ? `<p style="margin:16px 0 0;max-width:58ch;font:400 19px/1.62 var(--font-body);opacity:.85;text-wrap:pretty">${focus.why}</p>` : ''}
+      ${focus.img ? `<img src="${focus.img}" alt="" style="width:100%;height:auto;margin-top:24px">` : ''}
+    </section>` : '';
+
+  // Open items first; finished ones sink to the bottom, struck through.
+  const ordered = todo.filter((t) => !t.done).concat(todo.filter((t) => t.done));
+  const todoBlock = todo.length ? heading(L(UI.nextTodo)) + ordered.map((t) => `
+    <div style="display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:18px 0;border-bottom:1px solid var(--color-divider)${t.done ? ';opacity:.55' : ''}">
+      <div>
+        <div style="font:600 21px/1.3 var(--font-heading)${t.done ? ';text-decoration:line-through' : ''}">${t.title}</div>
+        ${t.note ? `<div style="font:400 16px/1.55 var(--font-body);opacity:.75;margin-top:4px;max-width:58ch">${t.note}</div>` : ''}
+      </div>
+      ${due(t.done ? L(UI.nextDone) : t.by)}
+    </div>`).join('') : '';
+
+  const visionBlock = vision.length ? heading(L(UI.nextVision)) + `
+    <div class="vision-board">${vision.map((v) => `
+      <figure>
+        <img src="${v.img}" alt="${v.cap || ''}" loading="lazy">
+        ${v.cap ? `<figcaption>${v.cap}</figcaption>` : ''}
+      </figure>`).join('')}
+    </div>` : '';
+
+  return `
+  <div style="max-width:900px">
+    ${sectionHeader('10', L(UI.nextTitle))}
+    ${focusBlock + todoBlock + visionBlock || emptyState()}
+  </div>`;
+}
+
 function renderSearch() {
   const q = state.query.trim().toLowerCase();
   const hit = (s) => (s || '').toLowerCase().indexOf(q) >= 0;
@@ -572,6 +615,7 @@ function render() {
   else if (state.page === 'resume') html = renderResume();
   else if (state.page === 'about') html = renderAbout();
   else if (state.page === 'feed') html = renderFeed();
+  else if (state.page === 'next') html = renderNext();
   else html = renderHome();
 
   // Every page opens on its own seeded scatter of blossoms behind the text.

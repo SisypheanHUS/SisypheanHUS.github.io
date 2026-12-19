@@ -38,6 +38,11 @@ const UI = {
   interestsTitle: 'Outside the math',
   elsewhere: 'Elsewhere',
   feedTitle: 'Feed',
+  nextTitle: 'Next',
+  nextFocus: 'The one that matters most now',
+  nextTodo: 'Then',
+  nextDone: 'Done',
+  nextVision: 'Vision board',
   feedIntro: 'Everything on this site in one chronological list — posts, notes, papers, talks.',
   resultsFor: 'Results for',
   results: 'results',
@@ -71,8 +76,19 @@ const NAV = [
   { id: 'materials', num: '06', label: 'Materials' },
   { id: 'resume', num: '07', label: 'Resume' },
   { id: 'about', num: '08', label: 'About' },
-  { id: 'feed', num: '09', label: 'Feed' }
+  { id: 'feed', num: '09', label: 'Feed' },
+  { id: 'next', num: '10', label: 'Next' }
 ];
+
+/* The Next page. Parts left empty are not shown.
+   focus:  { title: '…', why: '…', by: '2027-03', img: 'assets/next/….jpg' }   why, by, img optional
+   todo:   { title: '…', note: '…', by: '2027-03', done: true }                note, by, done optional
+   vision: { img: 'assets/next/….jpg', cap: '…' } */
+const NEXT = {
+  focus: null,
+  todo: [],
+  vision: []
+};
 
 const HOME = {
   headline: 'I write down what I am still figuring out.',

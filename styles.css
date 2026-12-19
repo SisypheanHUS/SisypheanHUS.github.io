@@ -162,6 +162,12 @@ a:hover { color: var(--color-accent-700); }
 }
 .chip.on { background: var(--color-accent); color: var(--color-bg); border-color: var(--color-accent); }
 
+/* — vision board on the Next page: photos keep their own proportions — */
+.vision-board { columns: 3 220px; column-gap: 14px; margin-top: 20px; }
+.vision-board figure { break-inside: avoid; margin-bottom: 18px; }
+.vision-board img { width: 100%; height: auto; }
+.vision-board figcaption { margin-top: 7px; font: italic 400 16px/1.45 var(--font-body); opacity: .75; }
+
 /* — acronyms in running text: small caps so they sit at lowercase height — */
 .caps { font-variant-caps: all-small-caps; letter-spacing: .05em; }
 
