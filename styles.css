@@ -211,11 +211,11 @@ a:hover { color: var(--color-pink); }
 .comments-form { display: flex; flex-direction: column; gap: 14px; max-width: 560px; }
 .comments-field { display: flex; flex-direction: column; gap: 6px; }
 .comments-field span { font: 400 10.5px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; opacity: .72; }
-.comments-field input, .comments-field textarea, .comments-field select {
+.comments-field input, .comments-field textarea {
   font: 400 17px/1.5 var(--font-body); color: var(--color-text); background: var(--color-surface);
   border: 1px solid var(--color-divider); border-radius: 0; padding: 9px 12px; resize: vertical;
 }
-.comments-field input:focus, .comments-field textarea:focus, .comments-field select:focus { border-color: var(--color-accent); outline: none; }
+.comments-field input:focus, .comments-field textarea:focus { border-color: var(--color-accent); outline: none; }
 .comments-trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .comments-actions { display: flex; align-items: center; gap: 14px; }
 .comments-status { font: 400 12.5px/1.4 var(--font-body); opacity: .7; }
@@ -249,6 +249,13 @@ a:hover { color: var(--color-pink); }
 
 /* Blog lock */
 .lock { display: flex; flex-direction: column; gap: 18px; max-width: 560px; margin-top: 8px; }
-.lock-ask { margin: 0; font: italic 400 19px/1.6 var(--font-body); }
-.lock-row { display: flex; flex-wrap: wrap; gap: 12px; }
-.lock-row .comments-field { flex: 1 1 110px; }
+.lock-post { margin: 0; font: 400 30px/1.2 var(--font-heading); }
+.lock-intro { margin: 0; font: italic 400 17px/1.6 var(--font-body); opacity: .8; }
+.lock-ask { padding: 0; margin-bottom: 12px; font: 400 19px/1.6 var(--font-body); }
+.lock-choices { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.lock-choice { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border: 1px solid var(--color-divider); background: var(--color-surface); cursor: pointer; font: 400 18px/1.4 var(--font-body); }
+.lock-choice:has(input:checked) { border-color: var(--color-accent); }
+.lock-choice input { accent-color: var(--color-accent); margin: 0; }
+.lock-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.lock-hamlet input { width: 120px; }
+.lock-note { font: italic 400 15px/1.4 var(--font-body); opacity: .72; }

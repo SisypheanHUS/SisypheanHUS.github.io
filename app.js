@@ -34,7 +34,7 @@ const emptyState = () => `
 
 const postRowMeta = (p) => `
   <span style="display:flex;gap:10px;font:400 10px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;opacity:.72">
-    <span>${p.date}</span><span>·</span><span>${L(p.read)}</span>
+    <span>${p.date}</span><span>·</span><span>${L(p.read)}</span>${p.private ? `<span>·</span><span>${L(UI.lockPrivate)}</span>` : ''}
   </span>`;
 
 /* ---------- section renderers ---------- */
@@ -566,11 +566,12 @@ function render() {
   const view = document.getElementById('view');
   const searching = state.query.trim().length > 1;
 
-  const locked = !searching && (state.doc || state.page === 'blog') && !BLOG_LOCK.isOpen();
+  const post = state.doc && POSTS.find((p) => p.slug === state.doc);
+  const locked = !searching && post && post.private && !POST_LOCK.isOpen();
 
   let html;
   if (searching) html = renderSearch();
-  else if (locked) html = BLOG_LOCK.render();
+  else if (locked) html = POST_LOCK.render(post);
   else if (state.doc) html = renderPost(state.doc);
   else if (state.page === 'home') html = renderHome();
   else if (state.page === 'blog') html = renderBlog();
@@ -584,7 +585,7 @@ function render() {
   // Every page opens on its own seeded scatter of blossoms behind the text.
   view.innerHTML = FLOWERS.garden(searching ? 'search' : state.doc || state.page) + html;
   typeset();
-  if (locked) BLOG_LOCK.mount(render);
+  if (locked) POST_LOCK.mount(render);
   else if (state.doc && !searching) mountComments();
 }
 

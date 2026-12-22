@@ -44,12 +44,15 @@ const UI = {
   noResults: 'Nothing matched. Try “alpha”, “SIS”, “Raman” or “PDE”.',
   builtWith: 'Set in Garamond. The stone goes back up tomorrow.',
   flowerCredits: 'Flower photographs',
-  lockAsk: 'The blog is locked. Pick my birthday to come in.',
-  lockDay: 'Day',
-  lockMonth: 'Month',
-  lockYear: 'Year',
-  lockOpen: 'Open',
-  lockWrong: 'Not quite. Try another day.',
+  lockIntro: 'Bài này hơi riêng tư. Trả lời đúng hai câu hỏi thì đọc được.',
+  lockDishAsk: 'Dựa trên hiểu biết của bạn về tôi, nếu phải chọn một món để ăn cả đời còn lại, tôi sẽ chọn món gì?',
+  lockDishes: ['Cháo lươn', 'Bún bò Huế', 'Phở', 'Bò né'],
+  lockHamletAsk: 'Tôi ở xóm mấy?',
+  lockHamletNote: '(số xóm cũ, không phải bây giờ)',
+  lockNext: 'Tiếp',
+  lockOpen: 'Mở',
+  lockWrong: 'Chưa đúng rồi. Thử lại nha.',
+  lockPrivate: 'Private',
   commentsTitle: 'Comments',
   commentsEmpty: 'No comments yet. Say something.',
   commentsLoading: 'Loading…',
@@ -121,7 +124,7 @@ const HOME = {
 
 const POSTS = [
   {
-    slug: 'om-lay-nhung-gi-con-ven-nguyen', date: '2026-12-21', read: '8 min read', tags: ['life', 'diary', 'hà nội', 'tiếng việt'],
+    slug: 'om-lay-nhung-gi-con-ven-nguyen', private: true, date: '2026-12-21', read: '8 min read', tags: ['life', 'diary', 'hà nội', 'tiếng việt'],
     title: 'Ôm lấy những gì còn vẹn nguyên',
     excerpt: 'Bốn giờ sáng, tàu thả tôi xuống ga Hà Nội như người ta bỏ quên một cái giỏ đệm trên sân ga.',
     body: [
@@ -149,6 +152,7 @@ const POSTS = [
       { p: 'Vậy đó. Tôi chịu thua vài chuyện, hiểu ra vài chuyện, và tha cho mình một phần những dại khờ đã làm. Tương lai thì chưa chắc. Nhưng trước mặt còn cả đống việc: nộp bổ sung giấy tờ APS cho xong uni-assist để qua Đức, thi IELTS, dọn nhà, lên gặp thầy viết nốt bài báo, làm freelance, kiếm việc mới, học toán, và cả mấy việc còn chưa kịp nhớ ra. Lạ là lúc này nhìn đống việc đó, tôi không thấy ngán. Thấy nó đẹp, như mấy viên gạch để mình bước qua những ngày tới cho khỏi rỗng. Còn việc để làm, tức là ngày mai còn có lý do để thức dậy. Vài bữa nữa tôi dọn dẹp xong ở Hà Nội thì về nhà, ở với gia đình một hai tuần, rồi chắc lại đi đâu đó dăm ba bữa.' },
       { p: 'Trước khi thôi, tôi gửi vài lời cho mấy người.' },
       { p: '<strong>Gửi chị, người em gặp lại ở Huế.</strong> Có một điều em không dám nói trong tin nhắn, vì thấy mình không còn tư cách để nói. Nếu có chuyện gì em giúp được, chị cứ tìm em. Cách này hay cách khác, em sẽ ráng hết sức. Em đã lỡ một lần rồi. Em biết đó vốn chẳng phải phần của em, chỉ là em muốn thấy chị cười, cười thiệt lòng. Mấy lời khác, em gửi chị hết rồi.' },
+      { p: 'Còn một điều, em giấu trong lòng lâu lắm rồi, chắc chỉ dám mở ra một chút ở đây thôi. Nếu được ở gần, em sẽ dành cho chị nhiều thời gian lắm. Em sẽ ở bên chị, lo cho chị, thương chị bằng hết những gì em có. Chắc em cũng sẽ cư xử khác đi nhiều. Nhưng em biết mình không ở lại được. Nên dù có lúc em bốc đồng, có lúc để lòng mình chạy xa quá, em vẫn ráng ghìm lại, và mấy lời muốn nói thì em nuốt vô. Tại em biết mình chưa làm được trọn vẹn những gì em muốn làm cho chị. Nếu chị có đọc tới đây, em chỉ mong chị biết là em đã thương chị nhiều lắm. Vậy thôi.' },
       { p: '<strong>Gửi Hiển.</strong> Cảm ơn mày mấy lời khuyên, cảm ơn mày đã đi cùng tao mấy ngày qua. Không có mày, chắc tao còn phải vấp thêm nhiều lần nữa mới tự hiểu. Ai nói gì kệ họ, tao vẫn tin mày là người tuyệt vời. Cần gì thì cứ nói, tao giúp được tới đâu tao giúp tới đó.' },
       { p: '<strong>Gửi Mạnh.</strong> Có hồi tao không ưa mày lắm, vì mày chơi game mà nói nhiều quá, nghe riết bực mình, nên tao dọn đi. Chớ ghét thì chưa bao giờ. Rồi tới lượt tao đau những cái đau giống mày, tao mới hiểu mày. Nỗi đau nào cũng giống nhau, chỉ là mỗi người đau một kiểu. Mày là người tốt, tao quý mày. Thôi đừng tự hành mình nữa, buông mấy vết thương đó xuống mà đi tiếp.' },
       { p: '<strong>Gửi chị gái.</strong> Cảm ơn chị mấy lời khuyên. Hồi trước em chưa hiểu chị bao nhiêu, giờ thì hiểu hơn một chút. Những gì em tính làm cho chị, em vẫn làm, vì chị đáng được vậy, vì chị là chị của em. Chị đâu cần làm gì hết, chỉ cần là chị của em thôi.' },
@@ -161,7 +165,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'dung-lai-o-hue', date: '2026-12-20', read: '7 min read', tags: ['life', 'diary', 'huế', 'tiếng việt'],
+    slug: 'dung-lai-o-hue', private: true, date: '2026-12-20', read: '7 min read', tags: ['life', 'diary', 'huế', 'tiếng việt'],
     title: 'Dừng lại ở Huế',
     excerpt: 'Tới Huế, tôi dừng lại một chút, chậm lại một chút, ngó lại mình đôi điều.',
     body: [
@@ -213,7 +217,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'tu-hang-ghe-cuoi-cung', date: '2026-09-10', read: '3 min read', tags: ['life', 'essay', 'tiếng việt'],
+    slug: 'tu-hang-ghe-cuoi-cung', private: true, date: '2026-09-10', read: '3 min read', tags: ['life', 'essay', 'tiếng việt'],
     title: 'Từ hàng ghế cuối cùng',
     excerpt: 'Hàng ghế cuối cùng, về bản chất, là một hàng ghế không được mấy ai chọn. Ấy vậy mà nó cũng có cho riêng mình vài ưu điểm mà ít người để ý.',
     body: [
@@ -279,7 +283,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'tong-hop-tho-vo-van', date: '2025-12-14', read: '2 min read', tags: ['poetry', 'tiếng việt'],
+    slug: 'tong-hop-tho-vo-van', private: true, date: '2025-12-14', read: '2 min read', tags: ['poetry', 'tiếng việt'],
     title: 'Tổng hợp thơ vớ vẩn',
     excerpt: 'Vẫn góc phòng, vẫn anh và cây viết, / Xuân sang rồi, anh ngỡ ái tình vơi',
     body: [
@@ -305,7 +309,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'van-toc-roi-cua-la-hoa-anh-dao', date: '2025-12-06', read: '1 min read', tags: ['life', 'film', 'tiếng việt'],
+    slug: 'van-toc-roi-cua-la-hoa-anh-dao', private: true, date: '2025-12-06', read: '1 min read', tags: ['life', 'film', 'tiếng việt'],
     title: 'Vận tốc rơi của lá hoa anh đào',
     excerpt: '5cm/s is not just the falling speed of cherry blossoms, but the speed at which we quietly walked past each other and lost the warmest feelings of love.',
     body: [
@@ -318,7 +322,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'mi-tom-hao-hao', date: '2025-11-28', read: '2 min read', tags: ['life', 'essay', 'tiếng việt'],
+    slug: 'mi-tom-hao-hao', private: true, date: '2025-11-28', read: '2 min read', tags: ['life', 'essay', 'tiếng việt'],
     title: 'Mì tôm Hảo Hảo',
     excerpt: 'Tôi vẫn luôn tự hỏi xem mình nên làm gì với cái tương lai mịt mù phía trước, nên cố trở thành ai trong cái xã hội đã dư thừa gần như mọi thứ.',
     body: [
@@ -330,7 +334,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'icarus', date: '2025-11-16', read: '1 min read', tags: ['life', 'diary'],
+    slug: 'icarus', private: true, date: '2025-11-16', read: '1 min read', tags: ['life', 'diary'],
     title: 'Icarus',
     excerpt: 'I want to know what\'s inside Icarus\'s head when he starts to fall off the sky.',
     body: [
@@ -413,7 +417,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'what-a-generation', date: '2025-02-23', read: '1 min read', tags: ['life', 'diary'],
+    slug: 'what-a-generation', private: true, date: '2025-02-23', read: '1 min read', tags: ['life', 'diary'],
     title: 'What a generation',
     excerpt: 'But now I\'m always worried that I\'m making the wrong choice.',
     body: [
@@ -422,7 +426,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'all-by-luck', date: '2024-10-16', read: '1 min read', tags: ['life', 'diary'],
+    slug: 'all-by-luck', private: true, date: '2024-10-16', read: '1 min read', tags: ['life', 'diary'],
     title: 'All by luck',
     excerpt: 'I did realize this for a while. But dealing with it is not that easy. Sometime it fades away for a moment, then it came back.',
     body: [
@@ -565,7 +569,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'khong-con-nhung-co-don', date: '2022-10-20', read: '2 min read', tags: ['life', 'diary', 'tiếng việt'],
+    slug: 'khong-con-nhung-co-don', private: true, date: '2022-10-20', read: '2 min read', tags: ['life', 'diary', 'tiếng việt'],
     title: 'Chúc thế giới những 20 tháng 10 sau sẽ không còn những "cô đơn"',
     excerpt: 'Giá mà mỗi một người có một ngày nghỉ cho riêng mình.',
     body: [

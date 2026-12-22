@@ -16,7 +16,7 @@ Bilingual (EN/VI) personal website of Dinh Thai Tuan, served at
 | Comments | `comments/` — Cloudflare Worker + D1, no accounts (see below) |
 | Music | `music.js` plays one track through the SoundCloud widget, from the visitor's first click |
 | Flowers | `flowers.js` scatters photographs from `assets/flowers/` (WebP cutouts, credits in `assets/flowers/CREDITS.md`) |
-| Blog lock | `blog-lock.js` asks for my birthday (three dropdowns) before the blog list or any post; a soft gate, the posts are still plain in `data.js` |
+| Post lock | `post-lock.js` puts two questions (a dish A–D, then a number) in front of posts marked `private: true`; a soft gate, the posts are still plain in `data.js` |
 
 ## Editing content
 

@@ -1,60 +1,63 @@
-/* Blog lock — a soft gate in front of the blog list and the posts.
-   The reader picks my birthday from three lists (no typing). A right pick
-   is remembered on this device. There is no server: the posts still sit in
-   data.js, so this keeps casual visitors out, not determined ones. */
+/* Post lock — a soft gate in front of posts marked `private: true`.
+   Two questions: pick a dish (A–D), then type a number. Passing both is
+   remembered on this device and opens every private post. There is no
+   server: the posts still sit in data.js, so this keeps casual visitors
+   out, not determined ones. */
 
-const BLOG_LOCK = (() => {
-  const ANSWER = '2004-08-04';
-  const KEY = 'blog-unlocked';
-  const YEARS = { from: 2012, to: 1995 };
+const POST_LOCK = (() => {
+  const KEY = 'private-unlocked';
+  const DISH = '1';    // index in UI.lockDishes: Bún bò Huế
+  const HAMLET = '22'; // the old hamlet number
+  let step = 1;        // 1 = dish, 2 = hamlet; kept while the tab is open
 
-  const isOpen = () => localStorage.getItem(KEY) === ANSWER;
-  const pad = (n) => String(n).padStart(2, '0');
+  const isOpen = () => localStorage.getItem(KEY) === '1';
 
-  const select = (name, label, values) => `
-    <label class="comments-field"><span>${L(label)}</span>
-      <select name="${name}" required>
-        <option value="">—</option>
-        ${values.map((v) => `<option value="${v}">${v}</option>`).join('')}
-      </select>
-    </label>`;
+  const dishQuestion = () => `
+    <fieldset class="lock-choices">
+      <legend class="lock-ask">${L(UI.lockDishAsk)}</legend>
+      ${UI.lockDishes.map((d, i) => `
+        <label class="lock-choice"><input type="radio" name="a" value="${i}" required>
+          <span>${'ABCD'[i]}. ${L(d)}</span></label>`).join('')}
+    </fieldset>`;
 
-  const range = (a, b) => {
-    const out = [];
-    for (let n = a; a <= b ? n <= b : n >= b; n += a <= b ? 1 : -1) out.push(n);
-    return out;
-  };
+  const hamletQuestion = () => `
+    <div class="comments-field lock-hamlet">
+      <label class="lock-ask" for="lock-hamlet">${L(UI.lockHamletAsk)}</label>
+      <div class="lock-row">
+        <input id="lock-hamlet" name="a" type="number" inputmode="numeric" min="1" required>
+        <em class="lock-note">${L(UI.lockHamletNote)}</em>
+      </div>
+    </div>`;
 
-  function render() {
+  function render(post) {
     return `
     <div style="max-width:900px">
       ${sectionHeader('02', L(UI.blogTitle))}
+      <p class="lock-post">${L(post.title)}</p>
       <form class="lock" autocomplete="off">
-        <p class="lock-ask">${L(UI.lockAsk)}</p>
-        <div class="lock-row">
-          ${select('d', UI.lockDay, range(1, 31).map(pad))}
-          ${select('m', UI.lockMonth, range(1, 12).map(pad))}
-          ${select('y', UI.lockYear, range(YEARS.from, YEARS.to))}
-        </div>
+        <p class="lock-intro">${L(UI.lockIntro)}</p>
+        ${step === 1 ? dishQuestion() : hamletQuestion()}
         <div class="comments-actions">
-          <button type="submit" class="btn btn-secondary">${L(UI.lockOpen)}</button>
+          <button type="submit" class="btn btn-secondary">${L(step === 1 ? UI.lockNext : UI.lockOpen)}</button>
           <span class="comments-status" aria-live="polite"></span>
         </div>
       </form>
     </div>`;
   }
 
-  // onOpen re-renders the page once the right date is picked.
-  function mount(onOpen) {
+  // rerender draws the page again after a step is passed.
+  function mount(rerender) {
     const form = document.querySelector('form.lock');
     if (!form) return;
     form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const f = new FormData(form);
-      const picked = `${f.get('y')}-${f.get('m')}-${f.get('d')}`;
-      if (picked === ANSWER) {
-        localStorage.setItem(KEY, ANSWER);
-        onOpen();
+      const answer = String(new FormData(form).get('a')).trim();
+      if (step === 1 && answer === DISH) {
+        step = 2;
+        rerender();
+      } else if (step === 2 && answer === HAMLET) {
+        localStorage.setItem(KEY, '1');
+        rerender();
       } else {
         form.querySelector('.comments-status').textContent = L(UI.lockWrong);
       }
