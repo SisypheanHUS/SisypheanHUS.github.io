@@ -566,8 +566,11 @@ function render() {
   const view = document.getElementById('view');
   const searching = state.query.trim().length > 1;
 
+  const locked = !searching && (state.doc || state.page === 'blog') && !BLOG_LOCK.isOpen();
+
   let html;
   if (searching) html = renderSearch();
+  else if (locked) html = BLOG_LOCK.render();
   else if (state.doc) html = renderPost(state.doc);
   else if (state.page === 'home') html = renderHome();
   else if (state.page === 'blog') html = renderBlog();
@@ -581,7 +584,8 @@ function render() {
   // Every page opens on its own seeded scatter of blossoms behind the text.
   view.innerHTML = FLOWERS.garden(searching ? 'search' : state.doc || state.page) + html;
   typeset();
-  if (state.doc && !searching) mountComments();
+  if (locked) BLOG_LOCK.mount(render);
+  else if (state.doc && !searching) mountComments();
 }
 
 function route() {

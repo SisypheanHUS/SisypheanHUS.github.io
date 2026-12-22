@@ -44,6 +44,12 @@ const UI = {
   noResults: 'Nothing matched. Try “alpha”, “SIS”, “Raman” or “PDE”.',
   builtWith: 'Set in Garamond. The stone goes back up tomorrow.',
   flowerCredits: 'Flower photographs',
+  lockAsk: 'The blog is locked. Pick my birthday to come in.',
+  lockDay: 'Day',
+  lockMonth: 'Month',
+  lockYear: 'Year',
+  lockOpen: 'Open',
+  lockWrong: 'Not quite. Try another day.',
   commentsTitle: 'Comments',
   commentsEmpty: 'No comments yet. Say something.',
   commentsLoading: 'Loading…',
@@ -115,7 +121,7 @@ const HOME = {
 
 const POSTS = [
   {
-    slug: 'om-lay-nhung-gi-con-ven-nguyen', archived: true, date: '2026-12-21', read: '8 min read', tags: ['life', 'diary', 'hà nội', 'tiếng việt'],
+    slug: 'om-lay-nhung-gi-con-ven-nguyen', date: '2026-12-21', read: '8 min read', tags: ['life', 'diary', 'hà nội', 'tiếng việt'],
     title: 'Ôm lấy những gì còn vẹn nguyên',
     excerpt: 'Bốn giờ sáng, tàu thả tôi xuống ga Hà Nội như người ta bỏ quên một cái giỏ đệm trên sân ga.',
     body: [
@@ -155,7 +161,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'dung-lai-o-hue', archived: true, date: '2026-12-20', read: '7 min read', tags: ['life', 'diary', 'huế', 'tiếng việt'],
+    slug: 'dung-lai-o-hue', date: '2026-12-20', read: '7 min read', tags: ['life', 'diary', 'huế', 'tiếng việt'],
     title: 'Dừng lại ở Huế',
     excerpt: 'Tới Huế, tôi dừng lại một chút, chậm lại một chút, ngó lại mình đôi điều.',
     body: [
