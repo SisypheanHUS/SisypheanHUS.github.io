@@ -19,21 +19,21 @@ const L = (o) => {
 /* ---------- shared fragments ---------- */
 
 const sectionHeader = (num, title, extra) => `
-  <div style="display:flex;align-items:baseline;gap:14px;border-bottom:5px double var(--color-divider);padding-bottom:12px;margin-bottom:22px">
+  <div style="display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--color-divider);padding-bottom:12px;margin-bottom:22px">
     <span style="font:500 15px/1 var(--font-heading);letter-spacing:.18em;text-transform:uppercase;color:var(--color-accent)">${num}</span>
-    <h2 style="margin:0;font-weight:300;font-size:40px;letter-spacing:.07em;text-transform:uppercase">${title}</h2>
+    <h2 style="margin:0;font-weight:500;font-size:40px;letter-spacing:.005em">${title}</h2>
     ${extra || ''}
   </div>`;
 
 const emptyState = () => `
-  <div style="border-top:5px double var(--color-divider);border-bottom:5px double var(--color-divider);padding:64px 0;display:flex;flex-direction:column;gap:10px">
-    <span style="font:400 12px/1 var(--font-body);letter-spacing:.22em;text-transform:uppercase;color:var(--color-accent)">${L(UI.emptyKicker)}</span>
-    <span style="font:300 34px/1.15 var(--font-heading);letter-spacing:.04em">${L(UI.emptyTitle)}</span>
+  <div style="border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider);padding:64px 0;display:flex;flex-direction:column;gap:10px">
+    <span style="font:400 12px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)">${L(UI.emptyKicker)}</span>
+    <span style="font:400 34px/1.15 var(--font-heading);letter-spacing:.04em">${L(UI.emptyTitle)}</span>
     <span style="font:400 17px/1.6 var(--font-body);opacity:.72;max-width:42ch">${L(UI.emptyBody)}</span>
   </div>`;
 
 const postRowMeta = (p) => `
-  <span style="display:flex;gap:10px;font:400 10px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;opacity:.72">
+  <span style="display:flex;gap:10px;font:400 10px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72">
     <span>${p.date}</span><span>·</span><span>${L(p.read)}</span>${p.private ? `<span>·</span><span>${L(UI.lockPrivate)}</span>` : ''}
   </span>`;
 
@@ -42,7 +42,7 @@ const postRowMeta = (p) => `
 function renderHome() {
   const nowRows = HOME.now.map((n) => `
     <div style="padding:16px 0;border-bottom:1px solid var(--color-divider)">
-      <div style="font:800 15px/1.3 var(--font-heading)">${L(n.role)}</div>
+      <div style="font:600 15px/1.3 var(--font-heading)">${L(n.role)}</div>
       <div style="font:400 12.5px/1.5 var(--font-body);color:var(--color-accent-700);margin-top:3px">${n.org}</div>
       <div style="font:400 12.5px/1.55 var(--font-body);opacity:.68;margin-top:6px">${L(n.what)}</div>
       ${n.quip ? `<div style="font:400 italic 12.5px/1.55 var(--font-body);opacity:.68;margin-top:6px">${n.quip}</div>` : ''}
@@ -52,36 +52,36 @@ function renderHome() {
   const readingRows = HOME.reading.filter((b) => b.now).map((b) => `
     <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--color-divider)">
       <div>
-        <div style="font:800 15px/1.3 var(--font-heading)">${b.title}</div>
+        <div style="font:600 15px/1.3 var(--font-heading)">${b.title}</div>
         <div style="font:400 12.5px/1.5 var(--font-body);color:var(--color-accent-700);margin-top:3px">${b.ref}</div>
       </div>
-      <span style="margin-left:auto;flex:none;font:400 10px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent)">${L(UI.readingNow)}</span>
+      <span style="margin-left:auto;flex:none;font:400 10px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)">${L(UI.readingNow)}</span>
     </div>`).join('');
 
   const latestRows = POSTS.slice(0, 3).map((p) => `
     <a href="#/blog/${p.slug}" class="plain-link hover-tint" data-from="home" style="display:block;padding:16px 0;border-bottom:1px solid var(--color-divider)">
       <div style="margin-bottom:6px">${postRowMeta(p)}</div>
-      <div style="font:800 15px/1.3 var(--font-heading)">${L(p.title)}</div>
+      <div style="font:600 15px/1.3 var(--font-heading)">${L(p.title)}</div>
       <div style="font:400 12.5px/1.55 var(--font-body);opacity:.68;margin-top:5px">${L(p.excerpt)}</div>
     </a>`).join('');
 
   const stats = HOME.stats.map((s) => `
     <div style="display:flex;flex-direction:column;gap:8px;padding:16px 22px 18px;border-left:1px solid color-mix(in srgb, var(--color-text) 18%, transparent)">
       <div style="font:400 15px/1 var(--font-heading);letter-spacing:.3em;text-transform:uppercase;color:var(--color-accent)">${s.n}</div>
-      <div style="font:300 italic 23px/1.32 var(--font-heading);text-wrap:pretty">${L(s.label)}</div>
+      <div style="font:400 italic 23px/1.32 var(--font-heading);text-wrap:pretty">${L(s.label)}</div>
     </div>`).join('');
 
   return `
   <div style="max-width:1180px;position:relative">
     <div class="home-hero">
     <div>
-    <p style="font:400 11px/1.4 var(--font-body);letter-spacing:.22em;text-transform:uppercase;color:var(--color-accent);margin:0 0 16px">${L(UI.homeKicker)}</p>
-    <h1 style="margin:0 0 22px;font-weight:300;font-size:clamp(38px,4.5vw,66px);line-height:1.02;letter-spacing:.02em;text-transform:uppercase;text-wrap:balance;font-family:var(--font-heading)">${L(HOME.headline)}</h1>
+    <p style="font:400 11px/1.4 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent);margin:0 0 16px">${L(UI.homeKicker)}</p>
+    <h1 style="margin:0 0 22px;font-weight:500;font-size:clamp(38px,4.5vw,66px);line-height:1.02;letter-spacing:.005em;text-wrap:balance;font-family:var(--font-heading)">${L(HOME.headline)}</h1>
     <div style="display:flex;gap:16px;margin:0 0 18px;max-width:52ch">
       <div style="width:2px;background:var(--color-accent);flex:none"></div>
       <div>
-        <p style="margin:0;font:300 italic 25px/1.35 var(--font-heading)">${L(UI.epigraph)}</p>
-        <p style="margin:6px 0 0;font:400 11px/1.4 var(--font-body);letter-spacing:.14em;text-transform:uppercase;opacity:.72">${L(UI.epigraphSource)}</p>
+        <p style="margin:0;font:400 italic 25px/1.35 var(--font-heading)">${L(UI.epigraph)}</p>
+        <p style="margin:6px 0 0;font:400 11px/1.4 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72">${L(UI.epigraphSource)}</p>
       </div>
     </div>
     <p style="margin:0 0 22px;max-width:60ch;font:400 19px/1.55 var(--font-body);text-wrap:pretty;opacity:.85">${L(HOME.intro)}</p>
@@ -92,23 +92,23 @@ function renderHome() {
     </div>
     <img src="assets/polaroid.webp" alt="Dinh Thai Tuan" width="720" height="1118" class="home-polaroid">
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));border-top:5px double var(--color-divider);border-bottom:5px double var(--color-divider)">${stats}</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider)">${stats}</div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:36px 44px;margin-top:34px">
       <section>
-        <div style="display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--color-divider);padding-bottom:10px;margin-bottom:6px">
-          <h3 style="margin:0;font-weight:400;font-size:25px;letter-spacing:.11em;text-transform:uppercase;font-family:var(--font-heading)">${L(UI.nowTitle)}</h3>
-          <span style="margin-left:auto;font:400 10px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;opacity:.72">2026</span>
+        <div style="display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--color-divider);padding-bottom:10px;margin-bottom:6px">
+          <h3 style="margin:0;font-weight:500;font-size:25px;letter-spacing:.005em;font-family:var(--font-heading)">${L(UI.nowTitle)}</h3>
+          <span style="margin-left:auto;font:400 10px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72">2026</span>
         </div>
         ${nowRows}
-        <div style="display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--color-divider);padding-bottom:10px;margin:30px 0 6px">
-          <h3 style="margin:0;font-weight:400;font-size:25px;letter-spacing:.11em;text-transform:uppercase;font-family:var(--font-heading)">${L(UI.readingTitle)}</h3>
+        <div style="display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--color-divider);padding-bottom:10px;margin:30px 0 6px">
+          <h3 style="margin:0;font-weight:500;font-size:25px;letter-spacing:.005em;font-family:var(--font-heading)">${L(UI.readingTitle)}</h3>
         </div>
         ${readingRows}
       </section>
       <section>
-        <div style="display:flex;align-items:baseline;gap:12px;border-bottom:2px solid var(--color-divider);padding-bottom:10px;margin-bottom:6px">
-          <h3 style="margin:0;font-weight:400;font-size:25px;letter-spacing:.11em;text-transform:uppercase;font-family:var(--font-heading)">${L(UI.latestTitle)}</h3>
-          <a href="#/blog" style="margin-left:auto;font:400 11px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;text-decoration:none">${L(UI.all)} →</a>
+        <div style="display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--color-divider);padding-bottom:10px;margin-bottom:6px">
+          <h3 style="margin:0;font-weight:500;font-size:25px;letter-spacing:.005em;font-family:var(--font-heading)">${L(UI.latestTitle)}</h3>
+          <a href="#/blog" style="margin-left:auto;font:400 11px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;text-decoration:none">${L(UI.all)} →</a>
         </div>
         ${latestRows}
       </section>
@@ -127,7 +127,7 @@ function renderBlog() {
     <a href="#/blog/${p.slug}" class="plain-link hover-tint" data-from="blog" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start;padding:22px 0;border-bottom:1px solid var(--color-divider)">
       <span>
         <span style="display:block;margin-bottom:8px">${postRowMeta(p)}</span>
-        <span style="display:block;font:800 22px/1.2 var(--font-heading);letter-spacing:.01em;max-width:26ch">${L(p.title)}</span>
+        <span style="display:block;font:600 22px/1.2 var(--font-heading);letter-spacing:.01em;max-width:26ch">${L(p.title)}</span>
         <span style="display:block;font:400 14px/1.6 var(--font-body);opacity:.72;margin-top:8px;max-width:56ch">${L(p.excerpt)}</span>
       </span>
       <span style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:180px">
@@ -149,21 +149,21 @@ function renderPost(slug) {
   if (!src) return renderBlog();
 
   const blocks = src.body.map((b) => {
-    if (b.h) return `<h3 id="${b.id || ''}" style="margin:34px 0 12px;font-size:21px;letter-spacing:.01em;scroll-margin-top:80px;font-family:var(--font-heading)">${L(b.h)}</h3>`;
+    if (b.h) return `<h3 id="${b.id || ''}" style="margin:34px 0 12px;font-size:21px;letter-spacing:.005em;scroll-margin-top:80px;font-family:var(--font-heading)">${L(b.h)}</h3>`;
     if (b.p) return `<p style="margin:0 0 16px;font:400 19px/1.64 var(--font-body);text-wrap:pretty">${L(b.p)}</p>`;
     if (b.math) return `<div style="padding:18px 22px;margin:0 0 20px;background:var(--color-surface);border-left:2px solid var(--color-accent);font-size:15px">${b.math}</div>`;
-    if (b.code) return `<pre style="margin:0 0 20px;padding:16px 18px;background:var(--color-surface);border-left:2px solid var(--color-divider);overflow-x:auto;font:400 12.5px/1.6 ui-monospace,Menlo,monospace">${b.code}</pre>`;
+    if (b.code) return `<pre style="margin:0 0 20px;padding:16px 18px;background:var(--color-surface);border-left:1px solid var(--color-divider);overflow-x:auto;font:400 12.5px/1.6 ui-monospace,Menlo,monospace">${b.code}</pre>`;
     if (b.img) return `
       <figure style="margin:6px 0 30px">
         <img src="${b.img}" alt="${b.cap || ''}" loading="lazy" style="width:100%;height:auto;display:block">
-        <figcaption style="margin-top:9px;font:400 11.5px/1.5 var(--font-body);letter-spacing:.12em;text-transform:uppercase;opacity:.72">${b.cap || ''}</figcaption>
+        <figcaption style="margin-top:9px;font:400 11.5px/1.5 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72">${b.cap || ''}</figcaption>
       </figure>`;
     if (b.pair) return `
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 30px">
         ${b.pair.map((q) => `
           <figure style="margin:0">
             <img src="${q.img}" alt="${q.cap || ''}" loading="lazy" style="width:100%;height:auto;display:block">
-            <figcaption style="margin-top:8px;font:400 10.5px/1.45 var(--font-body);letter-spacing:.12em;text-transform:uppercase;opacity:.72">${q.cap || ''}</figcaption>
+            <figcaption style="margin-top:8px;font:400 10.5px/1.45 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72">${q.cap || ''}</figcaption>
           </figure>`).join('')}
       </div>`;
     if (b.note) return `<p style="margin:0 0 20px;padding:12px 16px;background:var(--color-accent-100);color:var(--color-accent-800);font:400 13px/1.55 var(--font-body)">${b.note === 'draft' ? L(UI.draft) : L(b.note)}</p>`;
@@ -176,19 +176,19 @@ function renderPost(slug) {
   return `
   <article class="post-grid" style="max-width:1020px;display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:52px;align-items:start">
     <div style="max-width:680px">
-      <a href="#/${state.prev === 'home' ? '' : state.prev}" style="display:inline-block;font:400 11px/1 var(--font-body);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;margin-bottom:26px">← ${L(UI.back)}</a>
-      <div style="display:flex;gap:10px;font:400 10.5px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;opacity:.72;margin-bottom:14px">
+      <a href="#/${state.prev === 'home' ? '' : state.prev}" style="display:inline-block;font:400 11px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;margin-bottom:26px">← ${L(UI.back)}</a>
+      <div style="display:flex;gap:10px;font:400 10.5px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72;margin-bottom:14px">
         <span>${src.date}</span><span>·</span><span>${L(src.read)}</span>
       </div>
-      <h1 style="margin:0 0 20px;font-weight:600;font-size:clamp(32px,3.9vw,50px);line-height:1.1;letter-spacing:.005em;font-family:var(--font-heading)">${L(src.title)}</h1>
-      <div style="height:5px;border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider);margin:0 0 28px"></div>
+      <h1 style="margin:0 0 20px;font-weight:500;font-size:clamp(32px,3.9vw,50px);line-height:1.1;letter-spacing:.005em;font-family:var(--font-heading)">${L(src.title)}</h1>
+      <div style="height:1px;background:var(--color-divider);margin:0 0 28px"></div>
       ${blocks}
       <div style="height:2px;background:var(--color-divider);margin:34px 0 16px"></div>
       <div style="display:flex;flex-wrap:wrap;gap:6px">${src.tags.map((t) => `<span class="tag tag-accent">${t}</span>`).join('')}</div>
       ${renderComments(src.slug)}
     </div>
-    <aside class="post-toc" style="position:sticky;top:90px;display:flex;flex-direction:column;gap:9px;border-left:2px solid var(--color-divider)">
-      <span style="font:400 10px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;opacity:.72;margin-bottom:2px">${L(UI.contents)}</span>
+    <aside class="post-toc" style="position:sticky;top:90px;display:flex;flex-direction:column;gap:9px;border-left:1px solid var(--color-divider)">
+      <span style="font:400 10px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72;margin-bottom:2px">${L(UI.contents)}</span>
       ${toc}
     </aside>
   </article>`;
@@ -197,10 +197,10 @@ function renderPost(slug) {
 function renderPublications() {
   const pubs = PUBS.map((p) => `
     <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--color-divider)">
-      <span style="font:400 10px/1.6 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent)">${L(p.kind)}</span>
+      <span style="font:400 10px/1.6 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)">${L(p.kind)}</span>
       <div>
         <div style="font:400 13px/1.5 var(--font-body);opacity:.72;margin-bottom:6px">${p.authors}</div>
-        <h3 style="margin:0 0 8px;font-size:19px;line-height:1.3;letter-spacing:-.01em;max-width:44ch;font-family:var(--font-heading)">${L(p.title)}</h3>
+        <h3 style="margin:0 0 8px;font-size:19px;line-height:1.3;letter-spacing:.005em;max-width:44ch;font-family:var(--font-heading)">${L(p.title)}</h3>
         <div style="font:400 13.5px/1.55 var(--font-body);opacity:.78">${L(p.venue)}</div>
       </div>
     </div>`).join('');
@@ -215,14 +215,14 @@ function renderPublications() {
 function renderMaterials() {
   const groups = MATERIALS.map((g) => `
     <section style="margin-bottom:52px">
-      <div style="display:flex;align-items:baseline;gap:12px;padding-bottom:9px;border-bottom:5px double var(--color-divider);margin-bottom:4px">
-        <h3 style="margin:0;font-weight:400;font-size:24px;letter-spacing:.11em;text-transform:uppercase;font-family:var(--font-heading)">${g.name}</h3>
-        <span style="margin-left:auto;font:400 11px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;opacity:.72">${g.items.length} ${L(UI.titles)}</span>
+      <div style="display:flex;align-items:baseline;gap:12px;padding-bottom:9px;border-bottom:1px solid var(--color-divider);margin-bottom:4px">
+        <h3 style="margin:0;font-weight:500;font-size:24px;letter-spacing:.005em;font-family:var(--font-heading)">${g.name}</h3>
+        <span style="margin-left:auto;font:400 11px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72">${g.items.length} ${L(UI.titles)}</span>
       </div>
       ${g.items.map((m) => `
         <div style="display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:34px;padding:20px 0;border-bottom:1px solid color-mix(in srgb, var(--color-text) 18%, transparent);align-items:baseline">
           <div>
-            <div style="font:400 11.5px/1.4 var(--font-body);letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent);margin-bottom:5px">${m.ref}</div>
+            <div style="font:400 11.5px/1.4 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent);margin-bottom:5px">${m.ref}</div>
             <div style="font:600 21px/1.28 var(--font-heading);letter-spacing:.01em">${m.title}</div>
             <div style="font:400 italic 15px/1.4 var(--font-body);opacity:.72;margin-top:4px">(${m.formats})</div>
           </div>
@@ -233,7 +233,7 @@ function renderMaterials() {
   return `
   <div style="max-width:920px">
     ${sectionHeader('04', L(UI.materialsTitle))}
-    <h3 style="margin:0 0 14px;font-weight:300;font-size:31px;letter-spacing:.03em;font-family:var(--font-heading)">${UI.canonTitle}</h3>
+    <h3 style="margin:0 0 14px;font-weight:500;font-size:31px;letter-spacing:.005em;font-family:var(--font-heading)">${UI.canonTitle}</h3>
     <p style="max-width:62ch;font:400 17.5px/1.66 var(--font-body);opacity:.8;margin:0 0 46px;text-wrap:pretty">${L(UI.materialsIntro)}</p>
     ${groups}
   </div>`;
@@ -241,14 +241,14 @@ function renderMaterials() {
 
 function renderResume() {
   const band = (label, inner, first, last) => `
-    <div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px 28px;padding:20px 0;${first ? 'border-top:2px solid var(--color-divider);' : ''}border-bottom:${last ? '2px' : '1px'} solid var(--color-divider)">
-      <span style="font:400 10px/1.6 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent)">${label}</span>
+    <div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px 28px;padding:20px 0;${first ? 'border-top:1px solid var(--color-divider);' : ''}border-bottom:${last ? '2px' : '1px'} solid var(--color-divider)">
+      <span style="font:400 10px/1.6 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)">${label}</span>
       ${inner}
     </div>`;
 
   const education = `
     <div>
-      <div style="font:800 17px/1.3 var(--font-heading)">${L(RESUME.school)}</div>
+      <div style="font:600 17px/1.3 var(--font-heading)">${L(RESUME.school)}</div>
       <div style="font:400 14px/1.5 var(--font-body);opacity:.8;margin-top:3px">${L(RESUME.degree)}</div>
       <div style="font:400 12.5px/1.5 var(--font-body);opacity:.72;margin-top:3px">${L(RESUME.years)}</div>
       <div style="font:400 13px/1.55 var(--font-body);opacity:.7;margin-top:8px;max-width:52ch">${L(RESUME.courses)}</div>
@@ -263,7 +263,7 @@ function renderResume() {
             <span style="margin-left:auto;font:400 12.5px/1.4 var(--font-body);opacity:.72">${r.when}</span>
           </div>
           <div style="font:400 14px/1.5 var(--font-body);color:var(--color-accent-700);margin-top:3px">${L(r.org)} · ${L(r.place)}</div>
-          ${r.quip ? `<p style="margin:9px 0 0;font:300 italic 20px/1.4 var(--font-heading);max-width:50ch">${r.quip}</p>` : ''}
+          ${r.quip ? `<p style="margin:9px 0 0;font:400 italic 20px/1.4 var(--font-heading);max-width:50ch">${r.quip}</p>` : ''}
           ${r.bullets.length ? `<ul style="margin:10px 0 0;padding-left:16px;display:flex;flex-direction:column;gap:5px">
             ${r.bullets.map((b) => `<li style="font:400 13.5px/1.6 var(--font-body);opacity:.8;max-width:60ch">${L(b)}</li>`).join('')}
           </ul>` : ''}
@@ -292,7 +292,7 @@ function renderResume() {
     <div style="display:flex;flex-direction:column;gap:14px">
       ${RESUME.skills.map((s) => `
         <div>
-          <div style="font:400 10.5px/1 var(--font-body);letter-spacing:.1em;text-transform:uppercase;opacity:.72;margin-bottom:7px">${L(s.group)}</div>
+          <div style="font:400 10.5px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72;margin-bottom:7px">${L(s.group)}</div>
           <div style="display:flex;flex-wrap:wrap;gap:6px">${s.items.map((i) => `<span class="tag tag-outline">${L(i)}</span>`).join('')}</div>
         </div>`).join('')}
     </div>`;
@@ -338,13 +338,13 @@ function renderAbout() {
       <div>
         ${paras}
       </div>
-      <aside class="about-aside" style="border-left:2px solid var(--color-divider);padding-left:22px;display:flex;flex-direction:column;gap:22px">
+      <aside class="about-aside" style="border-left:1px solid var(--color-divider);padding-left:22px;display:flex;flex-direction:column;gap:22px">
         <div class="portraits">
           <img src="assets/portrait-garden.jpg" alt="Dinh Thai Tuan sitting among potted plants" width="840" height="1050">
           <img src="assets/portrait-id.jpg" alt="ID photo of Dinh Thai Tuan" width="450" height="600" class="portrait-id">
         </div>
         <div>
-          <div style="font:400 10px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;opacity:.72;margin-bottom:10px">${L(UI.elsewhere)}</div>
+          <div style="font:400 10px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72;margin-bottom:10px">${L(UI.elsewhere)}</div>
           <div style="display:flex;flex-direction:column;gap:7px;font:400 13px/1.5 var(--font-body)">
             <a href="mailto:dinhthaituan48@gmail.com" style="text-decoration:none">dinhthaituan48@gmail.com</a>
             <a href="https://github.com/SisypheanHUS" target="_blank" rel="noopener" style="text-decoration:none">github.com/SisypheanHUS</a>
@@ -359,7 +359,7 @@ function renderAbout() {
 function renderNext() {
   const { focus, todo, vision } = NEXT;
   const heading = (title) => `
-    <h3 style="margin:52px 0 0;padding-bottom:10px;border-bottom:2px solid var(--color-divider);font-weight:400;font-size:25px;letter-spacing:.11em;text-transform:uppercase;font-family:var(--font-heading)">${title}</h3>`;
+    <h3 style="margin:52px 0 0;padding-bottom:10px;border-bottom:1px solid var(--color-divider);font-weight:500;font-size:25px;letter-spacing:.005em;font-family:var(--font-heading)">${title}</h3>`;
   const due = (by) => by ? `<span class="hill-due">${by}</span>` : '';
 
   const focusBlock = focus ? `
@@ -419,18 +419,18 @@ function renderSearch() {
 
   const rows = results.map((r) => `
     <a href="${r.href}" class="plain-link hover-tint" ${r.from ? `data-from="${r.from}"` : ''} style="display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--color-divider)">
-      <span style="font:400 10px/1.6 var(--font-body);letter-spacing:.12em;text-transform:uppercase;color:var(--color-accent)">${r.kind}</span>
+      <span style="font:400 10px/1.6 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)">${r.kind}</span>
       <span style="display:flex;flex-direction:column;gap:4px">
-        <span style="font:800 17px/1.25 var(--font-heading)">${r.title}</span>
+        <span style="font:600 17px/1.25 var(--font-heading)">${r.title}</span>
         <span style="font:400 13px/1.5 var(--font-body);opacity:.68">${r.excerpt}</span>
       </span>
     </a>`).join('');
 
   return `
   <div style="max-width:860px">
-    <div style="display:flex;align-items:baseline;gap:14px;border-bottom:2px solid var(--color-divider);padding-bottom:12px;margin-bottom:26px">
+    <div style="display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--color-divider);padding-bottom:12px;margin-bottom:26px">
       <span style="font:500 15px/1 var(--font-heading);letter-spacing:.18em;text-transform:uppercase;color:var(--color-accent)">/</span>
-      <h2 style="margin:0;font-weight:300;font-size:34px;letter-spacing:.05em;text-transform:uppercase;font-family:var(--font-heading)">${L(UI.resultsFor)} “${state.query}”</h2>
+      <h2 style="margin:0;font-weight:500;font-size:34px;letter-spacing:.005em;font-family:var(--font-heading)">${L(UI.resultsFor)} “${state.query}”</h2>
       <span style="margin-left:auto;font:400 12px/1 var(--font-body);opacity:.72">${results.length} ${L(UI.results)}</span>
     </div>
     ${rows}
@@ -582,8 +582,9 @@ function render() {
   else if (state.page === 'next') html = renderNext();
   else html = renderHome();
 
-  // Every page opens on its own seeded scatter of blossoms behind the text.
-  view.innerHTML = FLOWERS.garden(searching ? 'search' : state.doc || state.page) + html;
+  // Long reading gets a fainter shadow (styles.css).
+  document.body.classList.toggle('reading', !!state.doc && !searching);
+  view.innerHTML = html;
   typeset();
   if (locked) POST_LOCK.mount(render);
   else if (state.doc && !searching) mountComments();

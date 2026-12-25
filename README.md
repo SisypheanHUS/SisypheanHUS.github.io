@@ -10,12 +10,13 @@ Bilingual (EN/VI) personal website of Dinh Thai Tuan, served at
 | Framework | None — static HTML + vanilla JS, hash routing |
 | Content | `data.js` (all EN/VI strings) |
 | Rendering | `app.js` (templates per section) |
-| Styles | `styles.css` (Modernist tokens, pale-sky blue palette) |
+| Styles | `styles.css` (warm paper, ink and clay-red tokens, hairline rules) |
 | Math | KaTeX 0.16.9 via CDN |
-| Fonts | Cormorant Garamond + EB Garamond (Google Fonts, Vietnamese subset) |
+| Fonts | EB Garamond (Google Fonts, Vietnamese subset) |
 | Comments | `comments/` — Cloudflare Worker + D1, no accounts (see below) |
 | Music | `music.js` plays one track through the SoundCloud widget, from the visitor's first click |
-| Flowers | `flowers.js` scatters photographs from `assets/flowers/` (WebP cutouts, credits in `assets/flowers/CREDITS.md`) |
+| Tree shadows | `shade.js` draws a maple and a camphor on two canvases laid over the page; pointer and scroll stir them, "Sit a while" hides the words. Look inspired by [Komorebi](https://funclosure.github.io/komorebi/), code written for this site |
+| Flowers | `flowers.js` puts two small sprigs from `assets/flowers/` in the rail and footer (WebP cutouts, credits in `assets/flowers/CREDITS.md`) |
 | Post lock | `post-lock.js` puts two questions (a dish A–D, then a number) in front of posts marked `private: true`; a soft gate, the posts are still plain in `data.js` |
 
 ## Editing content
