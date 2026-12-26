@@ -218,7 +218,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'tu-hang-ghe-cuoi-cung', private: true, date: '2026-09-10', read: '3 min read', tags: ['life', 'essay', 'tiếng việt'],
+    slug: 'tu-hang-ghe-cuoi-cung', date: '2026-09-10', read: '3 min read', tags: ['life', 'essay', 'tiếng việt'],
     title: 'Từ hàng ghế cuối cùng',
     excerpt: 'Hàng ghế cuối cùng, về bản chất, là một hàng ghế không được mấy ai chọn. Ấy vậy mà nó cũng có cho riêng mình vài ưu điểm mà ít người để ý.',
     body: [
@@ -284,7 +284,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'tong-hop-tho-vo-van', private: true, date: '2025-12-14', read: '2 min read', tags: ['poetry', 'tiếng việt'],
+    slug: 'tong-hop-tho-vo-van', date: '2025-12-14', read: '2 min read', tags: ['poetry', 'tiếng việt'],
     title: 'Tổng hợp thơ vớ vẩn',
     excerpt: 'Vẫn góc phòng, vẫn anh và cây viết, / Xuân sang rồi, anh ngỡ ái tình vơi',
     body: [
@@ -310,7 +310,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'van-toc-roi-cua-la-hoa-anh-dao', private: true, date: '2025-12-06', read: '1 min read', tags: ['life', 'film', 'tiếng việt'],
+    slug: 'van-toc-roi-cua-la-hoa-anh-dao', date: '2025-12-06', read: '1 min read', tags: ['life', 'film', 'tiếng việt'],
     title: 'Vận tốc rơi của lá hoa anh đào',
     excerpt: '5cm/s is not just the falling speed of cherry blossoms, but the speed at which we quietly walked past each other and lost the warmest feelings of love.',
     body: [
@@ -323,7 +323,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'mi-tom-hao-hao', private: true, date: '2025-11-28', read: '2 min read', tags: ['life', 'essay', 'tiếng việt'],
+    slug: 'mi-tom-hao-hao', date: '2025-11-28', read: '2 min read', tags: ['life', 'essay', 'tiếng việt'],
     title: 'Mì tôm Hảo Hảo',
     excerpt: 'Tôi vẫn luôn tự hỏi xem mình nên làm gì với cái tương lai mịt mù phía trước, nên cố trở thành ai trong cái xã hội đã dư thừa gần như mọi thứ.',
     body: [
@@ -335,7 +335,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'icarus', private: true, date: '2025-11-16', read: '1 min read', tags: ['life', 'diary'],
+    slug: 'icarus', date: '2025-11-16', read: '1 min read', tags: ['life', 'diary'],
     title: 'Icarus',
     excerpt: 'I want to know what\'s inside Icarus\'s head when he starts to fall off the sky.',
     body: [
@@ -418,7 +418,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'what-a-generation', private: true, date: '2025-02-23', read: '1 min read', tags: ['life', 'diary'],
+    slug: 'what-a-generation', date: '2025-02-23', read: '1 min read', tags: ['life', 'diary'],
     title: 'What a generation',
     excerpt: 'But now I\'m always worried that I\'m making the wrong choice.',
     body: [
@@ -427,7 +427,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'all-by-luck', private: true, date: '2024-10-16', read: '1 min read', tags: ['life', 'diary'],
+    slug: 'all-by-luck', date: '2024-10-16', read: '1 min read', tags: ['life', 'diary'],
     title: 'All by luck',
     excerpt: 'I did realize this for a while. But dealing with it is not that easy. Sometime it fades away for a moment, then it came back.',
     body: [
@@ -570,7 +570,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'khong-con-nhung-co-don', private: true, date: '2022-10-20', read: '2 min read', tags: ['life', 'diary', 'tiếng việt'],
+    slug: 'khong-con-nhung-co-don', date: '2022-10-20', read: '2 min read', tags: ['life', 'diary', 'tiếng việt'],
     title: 'Chúc thế giới những 20 tháng 10 sau sẽ không còn những "cô đơn"',
     excerpt: 'Giá mà mỗi một người có một ngày nghỉ cho riêng mình.',
     body: [
