@@ -585,6 +585,20 @@ const PUBS = [
 
 const PROJECTS = [
   {
+    kind: 'Interactive page', date: '2026-12',
+    title: 'What if I’m an AI',
+    summary: 'If I were an AI, my name would be Dạ, the word Vietnamese people answer with when someone calls them. It has no face of its own: for a sticky-rice seller it is a debt notebook, for a grandfather a radio, for a delivery rider a helmet, for a blind student just a voice. Pick one of the four and talk to it. In Vietnamese; the people are made up and the conversations are scripted.',
+    tags: ['Product design', 'Prototype', 'JavaScript'],
+    live: 'what-if-im-an-ai/'
+  },
+  {
+    kind: 'Mobile game', date: '2026-07',
+    title: 'Ascend — a fitness RPG',
+    summary: 'A pixel-art RPG where real training is the only way to level up. Finishing a workout quest gives EXP, gold and attributes; levels unlock skills, which are literally exercises, and story chapters. Two classes: Gymer for weights, Calisthenics for bodyweight. The live site is the clickable design prototype, best on a phone; the Flutter app is still being built.',
+    tags: ['Flutter', 'Game design', 'Pixel art'],
+    live: 'https://ascend-lovat-chi.vercel.app/'
+  },
+  {
     kind: 'Web app', date: '2026-09',
     title: 'RamanSisyphean — Raman spectral identification in the browser',
     summary: 'Drop a Raman spectrum (.txt / .csv) and get a ranked list of candidate substances with posterior probabilities. Bayesian evidence against a Legendre-polynomial null model, within-class PCA and a top-20 re-rank over a library of 11 601 spectra from 804 substances (RRUFF minerals and a 785 nm pharmaceutical set). Strict leave-one-out top-1 is 84.3%; on copies degraded by noise, fluorescence and axis drift it identifies 95.3% against 83.5% for cosine HQI, and 71.1% carries over to spectra recorded on other instruments. Fluorescence and absorption spectra can be fused in, and five known spectra calibrate the unknown-substance threshold for a new instrument. The whole pipeline — interpolation, Savitzky–Golay, ALS baseline, L2 normalisation, matching — is ported 1:1 from the Python research code and runs entirely client-side: no server, no upload.',
