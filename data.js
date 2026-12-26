@@ -129,12 +129,12 @@ const POSTS = [
     title: 'Ôm lấy những gì còn vẹn nguyên',
     excerpt: '',
     body: [
-      { img: 'assets/ha-noi-2026/ban-do.jpg' },
+      { img: 'assets/ha-noi-2026/ban-do.jpg', cap: '3 giờ 09 sáng. Còn 23 km, 35 phút nữa là tới ga.' },
       { pair: [
-        { img: 'assets/ha-noi-2026/ga-ha-noi.jpg' },
-        { img: 'assets/ha-noi-2026/com-rang.jpg' }
+        { img: 'assets/ha-noi-2026/ga-ha-noi.jpg', cap: 'Ga Hà Nội, gần 4 giờ sáng.' },
+        { img: 'assets/ha-noi-2026/com-rang.jpg', cap: 'Cơm rang thập cẩm, thêm chút tương ớt.' }
       ] },
-      { img: 'assets/ha-noi-2026/ve-tau.jpg' },
+      { img: 'assets/ha-noi-2026/ve-tau.jpg', cap: 'SE10, Huế – Hà Nội, toa 1, ghế 57.' },
       { pair: [
         { img: 'assets/ha-noi-2026/nguoi-nhen.jpg', cap: 'Tranh: avacadorable.' },
         { img: 'assets/ha-noi-2026/tam-anh.jpg', cap: 'Tranh: avacadorable.' }
@@ -147,39 +147,39 @@ const POSTS = [
     title: 'Dừng lại ở Huế',
     excerpt: '',
     body: [
-      { img: 'assets/hue-2026/ga-hue.jpg' },
+      { img: 'assets/hue-2026/ga-hue.jpg', cap: 'Ga Huế, 18 tháng 12.' },
       { pair: [
-        { img: 'assets/hue-2026/tren-tau.jpg' },
-        { img: 'assets/hue-2026/buoc-chan.jpg' }
+        { img: 'assets/hue-2026/tren-tau.jpg', cap: 'Trên tàu, hai chiếc ghế trống và một đôi chân thảnh thơi.' },
+        { img: 'assets/hue-2026/buoc-chan.jpg', cap: '10.444 bước, 7,13 km, trong một ngày thứ Sáu.' }
       ] },
       { pair: [
-        { img: 'assets/hue-2026/truong-tien.jpg' },
-        { img: 'assets/hue-2026/den-do.jpg' }
+        { img: 'assets/hue-2026/truong-tien.jpg', cap: 'Cầu Trường Tiền, đổi màu liên tục, như tôi dạo này.' },
+        { img: 'assets/hue-2026/den-do.jpg', cap: 'Đèn đỏ. Ai cũng phải dừng một chút.' }
       ] },
       { img: 'assets/hue-2026/bui-giang.jpg', cap: 'Bùi Giáng. Ảnh: Tia Sáng, bài của Võ Anh Vũ.' },
       { pair: [
-        { img: 'assets/hue-2026/tha-luoi.jpg' },
-        { img: 'assets/hue-2026/duong-pho.jpg' }
+        { img: 'assets/hue-2026/tha-luoi.jpg', cap: 'Người thả lưới trên sông Hương, giữa những vệt đèn.' },
+        { img: 'assets/hue-2026/duong-pho.jpg', cap: 'Biểu diễn đường phố, một chiếc mũ và vài khán giả.' }
       ] },
-      { img: 'assets/hue-2026/ca-phe.jpg' },
+      { img: 'assets/hue-2026/ca-phe.jpg', cap: 'Quán cà phê bên kia hàng rào, nhìn từ phía tối.' },
       { pair: [
-        { img: 'assets/hue-2026/ven-song.jpg' },
-        { img: 'assets/hue-2026/bai-co.jpg' }
+        { img: 'assets/hue-2026/ven-song.jpg', cap: 'Một tối ven sông. Có người ngồi một mình, cúi xuống trang giấy.' },
+        { img: 'assets/hue-2026/bai-co.jpg', cap: 'Bãi cỏ ven sông, tối 18 tháng 12.' }
       ] },
       { pair: [
-        { img: 'assets/hue-2026/bo-con.jpg' },
-        { img: 'assets/hue-2026/pamed.jpg' }
+        { img: 'assets/hue-2026/bo-con.jpg', cap: 'KOI Thé, một chỗ mà tôi từng đến với một người rất quan trọng.' },
+        { img: 'assets/hue-2026/pamed.jpg', cap: 'Nơi chị ấy từng làm việc.' }
       ] },
-      { img: 'assets/hue-2026/cong-truong.jpg' },
-      { img: 'assets/hue-2026/sala.jpg' },
+      { img: 'assets/hue-2026/cong-truong.jpg', cap: 'Guess why I’m here.' },
+      { img: 'assets/hue-2026/sala.jpg', cap: 'Bữa trưa ở quán chay Sala, cạnh hồ nước.' },
       { pair: [
-        { img: 'assets/hue-2026/mon-chien.jpg' },
-        { img: 'assets/hue-2026/goi-nam.jpg' }
+        { img: 'assets/hue-2026/mon-chien.jpg', cap: 'Tàu hũ non chiên xù.' },
+        { img: 'assets/hue-2026/goi-nam.jpg', cap: 'Gỏi nấm, bánh tráng mè.' }
       ] },
-      { img: 'assets/hue-2026/mu-bao-hiem.jpg' },
+      { img: 'assets/hue-2026/mu-bao-hiem.jpg', cap: 'Chị ấy đây nè.' },
       { pair: [
-        { img: 'assets/hue-2026/meo.jpg' },
-        { img: 'assets/hue-2026/cho.jpg' }
+        { img: 'assets/hue-2026/meo.jpg', cap: 'Lúc gặp con mèo này, chị ấy bảo: “Ê, con mèo này hiền lắm, bế nó đi.” Rồi chị ấy nghịch, nó chạy đi mất. Chạy đi đâu rồi thì tôi không nhớ lắm.' },
+        { img: 'assets/hue-2026/cho.jpg', cap: 'Bạn nhỏ đi ngang qua, 18 tháng 12.' }
       ] }
     ]
   },
