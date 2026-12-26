@@ -31,14 +31,13 @@ const POST_LOCK = (() => {
 
   function render(post) {
     return `
-    <div style="max-width:900px">
-      ${sectionHeader('02', L(UI.blogTitle))}
-      <p class="lock-post">${L(post.title)}</p>
+    <div class="page">
       <form class="lock" autocomplete="off">
+        <h1 class="lock-post">${L(post.title)}</h1>
         <p class="lock-intro">${L(UI.lockIntro)}</p>
         ${step === 1 ? dishQuestion() : hamletQuestion()}
         <div class="comments-actions">
-          <button type="submit" class="btn btn-secondary">${L(step === 1 ? UI.lockNext : UI.lockOpen)}</button>
+          <button type="submit" class="btn btn-primary">${L(step === 1 ? UI.lockNext : UI.lockOpen)}</button>
           <span class="comments-status" aria-live="polite"></span>
         </div>
       </form>

@@ -3,7 +3,7 @@
 
 const UI = {
   role: 'Applied mathematics · Hanoi',
-  search: 'Search posts, projects, books…',
+  search: 'Search',
   homeKicker: 'Applied mathematics · alpha researcher · writes things down',
   epigraph: 'One must imagine Sisyphus happy.',
   epigraphSource: 'Albert Camus, The Myth of Sisyphus',
@@ -42,11 +42,13 @@ const UI = {
   resultsFor: 'Results for',
   results: 'results',
   noResults: 'Nothing matched. Try “alpha”, “SIS”, “Raman” or “PDE”.',
-  builtWith: 'Set in Garamond. The stone goes back up tomorrow.',
+  builtWith: 'The stone goes back up tomorrow.',
   flowerCredits: 'Flower photographs',
-  sit: 'Sit a while',
-  sitWord: '木漏れ日',
-  sitHint: 'Drag to stir the leaves. Tap to come back.',
+  skipReel: 'Skip to the list',
+  allPosts: 'All posts',
+  hillPush: 'Hold to push the stone.',
+  hillTops: 'Times you reached the top: #.',
+  hillLetGo: 'You let go.',
   lockIntro: 'Bài này hơi riêng tư. Trả lời đúng hai câu hỏi thì đọc được.',
   lockDishAsk: 'Dựa trên hiểu biết của bạn về tôi, nếu phải chọn một món để ăn cả đời còn lại, tôi sẽ chọn món gì?',
   lockDishes: ['Cháo lươn', 'Bún bò Huế', 'Phở', 'Bò né'],
@@ -809,4 +811,27 @@ const ABOUT = {
     'This site exists because I kept losing my own notes. Everything here is something I wrote for myself first: derivations I needed to get straight, guides I wrote after a forum thread got the same question five times, and a few posts that are honestly just diary entries with equations in them.',
     'If any of it is useful, take it. If any of it is wrong, tell me — that is the more valuable email of the two.'
   ]
+};
+
+/* Film stills. A page or post opens on `img`; `at` says which part of the photograph to keep when it is
+   cropped wide ('50% 80%' keeps the lower part). A post not listed here uses the first photograph in its
+   body; null makes it a text card. */
+const STILLS = {
+  home: { img: 'assets/ps-00.jpeg', at: '50% 60%' },
+  publications: { img: 'assets/lecture-ugm.jpeg', at: '50% 60%' },
+  materials: { img: 'assets/ps-03.jpeg', at: '50% 45%' },
+  resume: { img: 'assets/hue-2026/truong-tien.jpg', at: '50% 50%' },
+  about: { img: 'assets/mirror-nara.jpeg', at: '50% 45%' },
+  posts: {
+    'om-lay-nhung-gi-con-ven-nguyen': { img: 'assets/ha-noi-2026/ga-ha-noi.jpg', at: '50% 45%' },
+    'dung-lai-o-hue': { img: 'assets/hue-2026/ven-song.jpg', at: '50% 60%' },
+    'tu-hang-ghe-cuoi-cung': null,
+    'hcm-physics-summer-school-2026': { img: 'assets/hcm-summer-2026/canteen-cat.jpg', at: '50% 75%' },
+    'van-toc-roi-cua-la-hoa-anh-dao': { img: 'assets/byosoku5-sunset.jpeg', at: '50% 40%' },
+    'mi-tom-hao-hao': { img: 'assets/ps-02.jpeg', at: '50% 50%' },
+    icarus: null,
+    'singapore-iqc-2025': { img: 'assets/iqc-2025/window-skyline.jpg', at: '50% 50%' },
+    nara: { img: 'assets/ps-01.jpeg', at: '50% 50%' },
+    'happy-new-year': { img: 'assets/bus-stop-night.jpg', at: '50% 45%' }
+  }
 };

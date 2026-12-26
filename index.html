@@ -9,10 +9,10 @@
 <meta property="og:description" content="I write down what I am still figuring out.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#928;</text></svg>">
-<meta name="theme-color" content="#f7f3ea">
+<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
@@ -21,29 +21,27 @@
 <body>
 
 <header id="site-header">
-  <a href="#/" class="brand">
-    <span class="brand-name">ĐINH THÁI TUẤN</span>
-    <span class="brand-role" id="brand-role"></span>
-  </a>
+  <a href="#/" class="brand">Đinh Thái Tuấn</a>
+  <nav id="nav" aria-label="Main"></nav>
   <label class="search-box">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="opacity:.55;flex:none"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
-    <input type="text" id="search-input" autocomplete="off">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.6-3.6"></path></svg>
+    <input type="text" id="search-input" aria-label="Search" autocomplete="off">
   </label>
-  <button type="button" class="chip" id="sit-open"></button>
 </header>
 
-<div class="shell">
-  <nav id="rail"></nav>
-  <main id="view"></main>
-</div>
+<main id="view"></main>
 
 <footer id="site-footer">
   <div class="footer-sprig" id="footer-sprig"></div>
   <span>© 2026 Dinh Thai Tuan</span>
-  <span id="footer-motto" style="margin-left:auto"></span>
-  <a id="footer-credits" class="quiet-link" href="https://github.com/SisypheanHUS/SisypheanHUS.github.io/blob/main/assets/flowers/CREDITS.md" target="_blank" rel="noopener"></a>
+  <span id="footer-motto"></span>
+  <a id="footer-credits" href="https://github.com/SisypheanHUS/SisypheanHUS.github.io/blob/main/assets/flowers/CREDITS.md" target="_blank" rel="noopener"></a>
 </footer>
 
+
+<!-- the black bar at the foot of the screen: Sisyphus (hill.js) and the music button (music.js) -->
+<div id="bar">
+  <canvas id="playhead" aria-hidden="true"></canvas>
 <div id="music" hidden>
   <button type="button" aria-label="Play music">
     <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>
@@ -51,19 +49,14 @@
   </button>
   <a href="https://soundcloud.com/trang-music/bui-hoa-giay" target="_blank" rel="noopener"><b>Bụi Hoa Giấy</b><span>Trang · SoundCloud</span></a>
 </div>
-
-<canvas id="shade-far" class="shade" aria-hidden="true"></canvas>
-<canvas id="shade-near" class="shade" aria-hidden="true"></canvas>
-<dialog id="sit" aria-labelledby="sit-word">
-  <p id="sit-word" lang="ja"></p>
-  <p id="sit-hint"></p>
-</dialog>
+</div>
 
 <script src="data.js"></script>
 <script src="flowers.js"></script>
 <script src="post-lock.js"></script>
+<script src="film.js"></script>
+<script src="hill.js"></script>
 <script src="app.js"></script>
 <script src="music.js"></script>
-<script src="shade.js"></script>
 </body>
 </html>

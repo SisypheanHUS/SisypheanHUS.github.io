@@ -18,128 +18,81 @@ const L = (o) => {
 
 /* ---------- shared fragments ---------- */
 
-const sectionHeader = (num, title, extra) => `
-  <div style="display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--color-divider);padding-bottom:12px;margin-bottom:22px">
-    <span style="font:500 15px/1 var(--font-heading);letter-spacing:.18em;text-transform:uppercase;color:var(--color-accent)">${num}</span>
-    <h2 style="margin:0;font-weight:500;font-size:40px;letter-spacing:.005em">${title}</h2>
-    ${extra || ''}
-  </div>`;
+const sectionHead = (title, extra) => `<div class="section-head"><h2>${title}</h2>${extra || ''}</div>`;
 
-const emptyState = () => `
-  <div style="border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider);padding:64px 0;display:flex;flex-direction:column;gap:10px">
-    <span style="font:400 12px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)">${L(UI.emptyKicker)}</span>
-    <span style="font:400 34px/1.15 var(--font-heading);letter-spacing:.04em">${L(UI.emptyTitle)}</span>
-    <span style="font:400 17px/1.6 var(--font-body);opacity:.72;max-width:42ch">${L(UI.emptyBody)}</span>
-  </div>`;
+const emptyState = () => `<p class="lead">${L(UI.emptyTitle)} ${L(UI.emptyBody)}</p>`;
 
-const postRowMeta = (p) => `
-  <span style="display:flex;gap:10px;font:400 10px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72">
-    <span>${p.date}</span><span>·</span><span>${L(p.read)}</span>${p.private ? `<span>·</span><span>${L(UI.lockPrivate)}</span>` : ''}
-  </span>`;
+const postMeta = (p) => `<span class="meta">${p.date} · ${L(p.read)}${p.private ? ` · ${L(UI.lockPrivate)}` : ''}</span>`;
+
+const tagList = (tags) => `<span class="tags">${tags.map((t) => `<span class="tag">${t}</span>`).join('')}</span>`;
+
+// Film credits: the role on one side of the gutter, the name on the other.
+const credits = (rows) => `<dl class="credits">${rows.map(([role, name]) => `<div><dt>${role}</dt><dd>${name}</dd></div>`).join('')}</dl>`;
 
 /* ---------- section renderers ---------- */
 
 function renderHome() {
-  const nowRows = HOME.now.map((n) => `
-    <div style="padding:16px 0;border-bottom:1px solid var(--color-divider)">
-      <div style="font:600 15px/1.3 var(--font-heading)">${L(n.role)}</div>
-      <div style="font:400 12.5px/1.5 var(--font-body);color:var(--color-accent-700);margin-top:3px">${n.org}</div>
-      <div style="font:400 12.5px/1.55 var(--font-body);opacity:.68;margin-top:6px">${L(n.what)}</div>
-      ${n.quip ? `<div style="font:400 italic 12.5px/1.55 var(--font-body);opacity:.68;margin-top:6px">${n.quip}</div>` : ''}
-    </div>`).join('');
-
+  const now = HOME.now.map((n) => [L(n.role), `
+    <b>${n.org}</b>
+    <p>${L(n.what)}</p>
+    ${n.quip ? `<p class="quip">${n.quip}</p>` : ''}`]);
   // Only the book being read now; the rest of HOME.reading stays in data.js, hidden.
-  const readingRows = HOME.reading.filter((b) => b.now).map((b) => `
-    <div style="display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--color-divider)">
-      <div>
-        <div style="font:600 15px/1.3 var(--font-heading)">${b.title}</div>
-        <div style="font:400 12.5px/1.5 var(--font-body);color:var(--color-accent-700);margin-top:3px">${b.ref}</div>
-      </div>
-      <span style="margin-left:auto;flex:none;font:400 10px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)">${L(UI.readingNow)}</span>
-    </div>`).join('');
+  const reading = HOME.reading.filter((b) => b.now).map((b) => [L(UI.readingTitle), `<b>${b.title}</b><p>${b.ref}</p>`]);
 
-  const latestRows = POSTS.slice(0, 3).map((p) => `
-    <a href="#/blog/${p.slug}" class="plain-link hover-tint" data-from="home" style="display:block;padding:16px 0;border-bottom:1px solid var(--color-divider)">
-      <div style="margin-bottom:6px">${postRowMeta(p)}</div>
-      <div style="font:600 15px/1.3 var(--font-heading)">${L(p.title)}</div>
-      <div style="font:400 12.5px/1.55 var(--font-body);opacity:.68;margin-top:5px">${L(p.excerpt)}</div>
-    </a>`).join('');
-
-  const stats = HOME.stats.map((s) => `
-    <div style="display:flex;flex-direction:column;gap:8px;padding:16px 22px 18px;border-left:1px solid color-mix(in srgb, var(--color-text) 18%, transparent)">
-      <div style="font:400 15px/1 var(--font-heading);letter-spacing:.3em;text-transform:uppercase;color:var(--color-accent)">${s.n}</div>
-      <div style="font:400 italic 23px/1.32 var(--font-heading);text-wrap:pretty">${L(s.label)}</div>
-    </div>`).join('');
+  const latest = POSTS.slice(0, 3).map((p) => {
+    const still = FILM.stillOf(p);
+    return `
+    <a href="#/blog/${p.slug}" class="still-card" data-from="home">
+      <span class="still${still ? '' : ' intertitle'}">${still ? FILM.photo(still) : `<i>${FILM.lines(p)}</i>`}</span>
+      <b>${L(p.title)}</b>
+      ${postMeta(p)}
+    </a>`;
+  }).join('');
 
   return `
-  <div style="max-width:1180px;position:relative">
-    <div class="home-hero">
-    <div>
-    <p style="font:400 11px/1.4 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent);margin:0 0 16px">${L(UI.homeKicker)}</p>
-    <h1 style="margin:0 0 22px;font-weight:500;font-size:clamp(38px,4.5vw,66px);line-height:1.02;letter-spacing:.005em;text-wrap:balance;font-family:var(--font-heading)">${L(HOME.headline)}</h1>
-    <div style="display:flex;gap:16px;margin:0 0 18px;max-width:52ch">
-      <div style="width:2px;background:var(--color-accent);flex:none"></div>
+  ${FILM.scene({ still: STILLS.home, title: 'Đinh Thái Tuấn', sub: L(UI.epigraph), small: L(UI.epigraphSource), cls: 'opening' })}
+  <div class="page">
+    <section class="intro">
       <div>
-        <p style="margin:0;font:400 italic 25px/1.35 var(--font-heading)">${L(UI.epigraph)}</p>
-        <p style="margin:6px 0 0;font:400 11px/1.4 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72">${L(UI.epigraphSource)}</p>
+        <h2>${L(HOME.headline)}</h2>
+        <p>${L(HOME.intro)}</p>
+        <div class="actions">
+          <a href="#/blog" class="btn btn-primary">${L(UI.readWriting)}</a>
+          <a href="#/resume" class="btn">${L(UI.seeResume)}</a>
+        </div>
       </div>
-    </div>
-    <p style="margin:0 0 22px;max-width:60ch;font:400 19px/1.55 var(--font-body);text-wrap:pretty;opacity:.85">${L(HOME.intro)}</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a href="#/blog" class="btn btn-primary">${L(UI.readWriting)}</a>
-      <a href="#/resume" class="btn btn-secondary">${L(UI.seeResume)}</a>
-    </div>
-    </div>
-    <img src="assets/polaroid.webp" alt="Dinh Thai Tuan" width="720" height="1118" class="home-polaroid">
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));border-top:1px solid var(--color-divider);border-bottom:1px solid var(--color-divider)">${stats}</div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:36px 44px;margin-top:34px">
-      <section>
-        <div style="display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--color-divider);padding-bottom:10px;margin-bottom:6px">
-          <h3 style="margin:0;font-weight:500;font-size:25px;letter-spacing:.005em;font-family:var(--font-heading)">${L(UI.nowTitle)}</h3>
-          <span style="margin-left:auto;font:400 10px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72">2026</span>
-        </div>
-        ${nowRows}
-        <div style="display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--color-divider);padding-bottom:10px;margin:30px 0 6px">
-          <h3 style="margin:0;font-weight:500;font-size:25px;letter-spacing:.005em;font-family:var(--font-heading)">${L(UI.readingTitle)}</h3>
-        </div>
-        ${readingRows}
-      </section>
-      <section>
-        <div style="display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--color-divider);padding-bottom:10px;margin-bottom:6px">
-          <h3 style="margin:0;font-weight:500;font-size:25px;letter-spacing:.005em;font-family:var(--font-heading)">${L(UI.latestTitle)}</h3>
-          <a href="#/blog" style="margin-left:auto;font:400 11px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;text-decoration:none">${L(UI.all)} →</a>
-        </div>
-        ${latestRows}
-      </section>
-    </div>
+      <img src="assets/polaroid.webp" alt="Dinh Thai Tuan" width="720" height="1118" class="polaroid">
+    </section>
+    <section class="asides">${HOME.stats.map((s) => `<p>${L(s.label)}</p>`).join('')}</section>
+    <section>
+      ${sectionHead(L(UI.latestTitle), `<a href="#/blog">${L(UI.all)}</a>`)}
+      <div class="stills">${latest}</div>
+    </section>
+    <section>
+      ${sectionHead(L(UI.nowTitle))}
+      ${credits(now.concat(reading))}
+    </section>
   </div>`;
 }
 
 function renderBlog() {
   const allTags = [...new Set(POSTS.flatMap((p) => p.tags))];
-  const chips = [`<button class="chip${state.tag === 'all' ? ' on' : ''}" data-tag="all">${L(UI.all)}</button>`]
-    .concat(allTags.map((t) => `<button class="chip${state.tag === t ? ' on' : ''}" data-tag="${t}">${t}</button>`))
-    .join('');
+  const chips = ['all'].concat(allTags).map((t) =>
+    `<button class="chip${state.tag === t ? ' on' : ''}" aria-pressed="${state.tag === t}" data-tag="${t}">${t === 'all' ? L(UI.all) : t}</button>`).join('');
 
-  const posts = POSTS.filter((p) => state.tag === 'all' || p.tags.includes(state.tag));
-  const rows = posts.map((p) => `
-    <a href="#/blog/${p.slug}" class="plain-link hover-tint" data-from="blog" style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:start;padding:22px 0;border-bottom:1px solid var(--color-divider)">
-      <span>
-        <span style="display:block;margin-bottom:8px">${postRowMeta(p)}</span>
-        <span style="display:block;font:600 22px/1.2 var(--font-heading);letter-spacing:.01em;max-width:26ch">${L(p.title)}</span>
-        <span style="display:block;font:400 14px/1.6 var(--font-body);opacity:.72;margin-top:8px;max-width:56ch">${L(p.excerpt)}</span>
-      </span>
-      <span style="display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:180px">
-        ${p.tags.map((t) => `<span class="tag tag-accent">${t}</span>`).join('')}
-      </span>
+  const rows = POSTS.filter((p) => state.tag === 'all' || p.tags.includes(state.tag)).map((p) => `
+    <a href="#/blog/${p.slug}" class="post-row" data-from="blog">
+      ${postMeta(p)}
+      <span><b>${L(p.title)}</b><span>${L(p.excerpt)}</span></span>
     </a>`).join('');
 
   return `
-  <div style="max-width:900px">
-    ${sectionHeader('02', L(UI.blogTitle))}
+  <h1 class="unseen">${L(UI.blogTitle)}</h1>
+  ${FILM.reel(POSTS)}
+  <div class="page" id="all-posts">
+    ${sectionHead(L(UI.allPosts))}
     ${POSTS.length === 0 ? emptyState() : ''}
-    <div id="tag-chips" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px">${chips}</div>
+    <div id="tag-chips" class="chips">${chips}</div>
     ${rows}
   </div>`;
 }
@@ -148,260 +101,142 @@ function renderPost(slug) {
   const src = POSTS.find((p) => p.slug === slug);
   if (!src) return renderBlog();
 
+  const figure = (f) => `
+    <figure>
+      <img src="${f.img}" alt="${f.cap || ''}" loading="lazy">
+      ${f.cap ? `<figcaption>${f.cap}</figcaption>` : ''}
+    </figure>`;
   const blocks = src.body.map((b) => {
-    if (b.h) return `<h3 id="${b.id || ''}" style="margin:34px 0 12px;font-size:21px;letter-spacing:.005em;scroll-margin-top:80px;font-family:var(--font-heading)">${L(b.h)}</h3>`;
-    if (b.p) return `<p style="margin:0 0 16px;font:400 19px/1.64 var(--font-body);text-wrap:pretty">${L(b.p)}</p>`;
-    if (b.math) return `<div style="padding:18px 22px;margin:0 0 20px;background:var(--color-surface);border-left:2px solid var(--color-accent);font-size:15px">${b.math}</div>`;
-    if (b.code) return `<pre style="margin:0 0 20px;padding:16px 18px;background:var(--color-surface);border-left:1px solid var(--color-divider);overflow-x:auto;font:400 12.5px/1.6 ui-monospace,Menlo,monospace">${b.code}</pre>`;
-    if (b.img) return `
-      <figure style="margin:6px 0 30px">
-        <img src="${b.img}" alt="${b.cap || ''}" loading="lazy" style="width:100%;height:auto;display:block">
-        <figcaption style="margin-top:9px;font:400 11.5px/1.5 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72">${b.cap || ''}</figcaption>
-      </figure>`;
-    if (b.pair) return `
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 30px">
-        ${b.pair.map((q) => `
-          <figure style="margin:0">
-            <img src="${q.img}" alt="${q.cap || ''}" loading="lazy" style="width:100%;height:auto;display:block">
-            <figcaption style="margin-top:8px;font:400 10.5px/1.45 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72">${q.cap || ''}</figcaption>
-          </figure>`).join('')}
-      </div>`;
-    if (b.note) return `<p style="margin:0 0 20px;padding:12px 16px;background:var(--color-accent-100);color:var(--color-accent-800);font:400 13px/1.55 var(--font-body)">${b.note === 'draft' ? L(UI.draft) : L(b.note)}</p>`;
+    if (b.h) return `<h3 id="${b.id || ''}">${L(b.h)}</h3>`;
+    if (b.p) return `<p>${L(b.p)}</p>`;
+    if (b.math) return `<div class="math">${b.math}</div>`;
+    if (b.code) return `<pre>${b.code}</pre>`;
+    if (b.img) return figure(b);
+    if (b.pair) return `<div class="pair">${b.pair.map(figure).join('')}</div>`;
+    if (b.note) return `<p class="note">${b.note === 'draft' ? L(UI.draft) : L(b.note)}</p>`;
     return '';
   }).join('');
 
-  const toc = src.body.filter((b) => b.h).map((b) =>
-    `<a href="#${b.id}" class="toclink">${L(b.h)}</a>`).join('');
+  const toc = src.body.filter((b) => b.h).map((b) => `<a href="#${b.id}">${L(b.h)}</a>`).join('');
 
   return `
-  <article class="post-grid" style="max-width:1020px;display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:52px;align-items:start">
-    <div style="max-width:680px">
-      <a href="#/${state.prev === 'home' ? '' : state.prev}" style="display:inline-block;font:400 11px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;margin-bottom:26px">← ${L(UI.back)}</a>
-      <div style="display:flex;gap:10px;font:400 10.5px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72;margin-bottom:14px">
-        <span>${src.date}</span><span>·</span><span>${L(src.read)}</span>
-      </div>
-      <h1 style="margin:0 0 20px;font-weight:500;font-size:clamp(32px,3.9vw,50px);line-height:1.1;letter-spacing:.005em;font-family:var(--font-heading)">${L(src.title)}</h1>
-      <div style="height:1px;background:var(--color-divider);margin:0 0 28px"></div>
+  ${FILM.scene({ still: FILM.stillOf(src), title: L(src.title), small: `${src.date} · ${L(src.read)}` })}
+  <article class="post">
+    <aside class="post-side">
+      <a href="#/${state.prev === 'home' ? '' : state.prev}">← ${L(UI.back)}</a>
+      ${toc ? `<nav class="toc" aria-label="${L(UI.contents)}">${toc}</nav>` : ''}
+    </aside>
+    <div class="post-body">
       ${blocks}
-      <div style="height:2px;background:var(--color-divider);margin:34px 0 16px"></div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px">${src.tags.map((t) => `<span class="tag tag-accent">${t}</span>`).join('')}</div>
+      <div class="post-end">${tagList(src.tags)}</div>
       ${renderComments(src.slug)}
     </div>
-    <aside class="post-toc" style="position:sticky;top:90px;display:flex;flex-direction:column;gap:9px;border-left:1px solid var(--color-divider)">
-      <span style="font:400 10px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72;margin-bottom:2px">${L(UI.contents)}</span>
-      ${toc}
-    </aside>
   </article>`;
 }
 
 function renderPublications() {
-  const pubs = PUBS.map((p) => `
-    <div style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--color-divider)">
-      <span style="font:400 10px/1.6 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)">${L(p.kind)}</span>
-      <div>
-        <div style="font:400 13px/1.5 var(--font-body);opacity:.72;margin-bottom:6px">${p.authors}</div>
-        <h3 style="margin:0 0 8px;font-size:19px;line-height:1.3;letter-spacing:.005em;max-width:44ch;font-family:var(--font-heading)">${L(p.title)}</h3>
-        <div style="font:400 13.5px/1.55 var(--font-body);opacity:.78">${L(p.venue)}</div>
-      </div>
-    </div>`).join('');
-
   return `
-  <div style="max-width:880px">
-    ${sectionHeader('03', L(UI.pubsTitle))}
-    ${pubs}
+  ${FILM.scene({ still: STILLS.publications, title: L(UI.pubsTitle) })}
+  <div class="page">
+    ${credits(PUBS.map((p) => [L(p.kind), `<b>${L(p.title)}</b><p>${p.authors}</p><p class="dim">${L(p.venue)}</p>`]))}
   </div>`;
 }
 
 function renderMaterials() {
   const groups = MATERIALS.map((g) => `
-    <section style="margin-bottom:52px">
-      <div style="display:flex;align-items:baseline;gap:12px;padding-bottom:9px;border-bottom:1px solid var(--color-divider);margin-bottom:4px">
-        <h3 style="margin:0;font-weight:500;font-size:24px;letter-spacing:.005em;font-family:var(--font-heading)">${g.name}</h3>
-        <span style="margin-left:auto;font:400 11px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72">${g.items.length} ${L(UI.titles)}</span>
-      </div>
+    <section>
+      ${sectionHead(g.name, `<span class="meta">${g.items.length} ${L(UI.titles)}</span>`)}
       ${g.items.map((m) => `
-        <div style="display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);gap:34px;padding:20px 0;border-bottom:1px solid color-mix(in srgb, var(--color-text) 18%, transparent);align-items:baseline">
-          <div>
-            <div style="font:400 11.5px/1.4 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent);margin-bottom:5px">${m.ref}</div>
-            <div style="font:600 21px/1.28 var(--font-heading);letter-spacing:.01em">${m.title}</div>
-            <div style="font:400 italic 15px/1.4 var(--font-body);opacity:.72;margin-top:4px">(${m.formats})</div>
-          </div>
-          <p style="margin:0;font:400 16.5px/1.6 var(--font-body);opacity:.8;text-wrap:pretty">${m.note}</p>
+        <div class="book">
+          <div><b>${m.title}</b><span class="meta">${m.ref} (${m.formats})</span></div>
+          <p>${m.note}</p>
         </div>`).join('')}
     </section>`).join('');
 
   return `
-  <div style="max-width:920px">
-    ${sectionHeader('04', L(UI.materialsTitle))}
-    <h3 style="margin:0 0 14px;font-weight:500;font-size:31px;letter-spacing:.005em;font-family:var(--font-heading)">${UI.canonTitle}</h3>
-    <p style="max-width:62ch;font:400 17.5px/1.66 var(--font-body);opacity:.8;margin:0 0 46px;text-wrap:pretty">${L(UI.materialsIntro)}</p>
+  ${FILM.scene({ still: STILLS.materials, title: L(UI.materialsTitle), sub: UI.canonTitle })}
+  <div class="page">
+    <p class="lead">${L(UI.materialsIntro)}</p>
     ${groups}
   </div>`;
 }
 
 function renderResume() {
-  const band = (label, inner, first, last) => `
-    <div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px 28px;padding:20px 0;${first ? 'border-top:1px solid var(--color-divider);' : ''}border-bottom:${last ? '2px' : '1px'} solid var(--color-divider)">
-      <span style="font:400 10px/1.6 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)">${label}</span>
-      ${inner}
-    </div>`;
+  const part = (title, rows) => `<section><h2 class="credits-title">${title}</h2>${credits(rows)}</section>`;
+  const when = (text) => `<span class="meta">${text}</span>`;
 
-  const education = `
-    <div>
-      <div style="font:600 17px/1.3 var(--font-heading)">${L(RESUME.school)}</div>
-      <div style="font:400 14px/1.5 var(--font-body);opacity:.8;margin-top:3px">${L(RESUME.degree)}</div>
-      <div style="font:400 12.5px/1.5 var(--font-body);opacity:.72;margin-top:3px">${L(RESUME.years)}</div>
-      <div style="font:400 13px/1.55 var(--font-body);opacity:.7;margin-top:8px;max-width:52ch">${L(RESUME.courses)}</div>
-    </div>`;
-
-  const roles = `
-    <div style="display:flex;flex-direction:column;gap:24px">
-      ${RESUME.roles.map((r) => `
-        <div>
-          <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
-            <span style="font:600 21px/1.25 var(--font-heading);letter-spacing:.01em">${L(r.role)}</span>
-            <span style="margin-left:auto;font:400 12.5px/1.4 var(--font-body);opacity:.72">${r.when}</span>
-          </div>
-          <div style="font:400 14px/1.5 var(--font-body);color:var(--color-accent-700);margin-top:3px">${L(r.org)} · ${L(r.place)}</div>
-          ${r.quip ? `<p style="margin:9px 0 0;font:400 italic 20px/1.4 var(--font-heading);max-width:50ch">${r.quip}</p>` : ''}
-          ${r.bullets.length ? `<ul style="margin:10px 0 0;padding-left:16px;display:flex;flex-direction:column;gap:5px">
-            ${r.bullets.map((b) => `<li style="font:400 13.5px/1.6 var(--font-body);opacity:.8;max-width:60ch">${L(b)}</li>`).join('')}
-          </ul>` : ''}
-        </div>`).join('')}
-    </div>`;
-
-  const projects = `
-    <div style="display:flex;flex-direction:column;gap:24px">
-      ${PROJECTS.map((p) => `
-        <div>
-          <div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap">
-            <span style="font:600 21px/1.25 var(--font-heading);letter-spacing:.01em">${L(p.title)}</span>
-            <span style="margin-left:auto;font:400 12.5px/1.4 var(--font-body);opacity:.72">${p.date}</span>
-          </div>
-          <div style="font:400 14px/1.5 var(--font-body);color:var(--color-accent-700);margin-top:3px">${L(p.kind)}</div>
-          <p style="margin:10px 0 0;font:400 13.5px/1.6 var(--font-body);opacity:.8;max-width:66ch">${L(p.summary)}</p>
-          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">${(p.tags || []).map((t) => `<span class="tag tag-neutral">${t}</span>`).join('')}</div>
-          <div style="display:flex;gap:18px;margin-top:14px;font:400 13px/1 var(--font-body)">
-            ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener" class="quiet-link">${L(UI.liveSite)} ↗</a>` : ''}
-            ${p.source ? `<a href="${p.source}" target="_blank" rel="noopener" class="quiet-link">${L(UI.sourceCode)} ↗</a>` : ''}
-          </div>
-        </div>`).join('')}
-    </div>`;
-
-  const skills = `
-    <div style="display:flex;flex-direction:column;gap:14px">
-      ${RESUME.skills.map((s) => `
-        <div>
-          <div style="font:400 10.5px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72;margin-bottom:7px">${L(s.group)}</div>
-          <div style="display:flex;flex-wrap:wrap;gap:6px">${s.items.map((i) => `<span class="tag tag-outline">${L(i)}</span>`).join('')}</div>
-        </div>`).join('')}
-    </div>`;
-
-  const awards = `
-    <div style="display:flex;flex-direction:column;gap:10px">
-      ${RESUME.awards.map((a) => `<div style="font:400 14px/1.55 var(--font-body)">${L(a)}</div>`).join('')}
-    </div>`;
-
-  const activities = `
-    <div style="display:flex;flex-direction:column;gap:10px">
-      ${ACTIVITIES.map((a) => `
-        <div style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;font:400 14px/1.55 var(--font-body)">
-          <span style="opacity:.72;font-size:12.5px">${a.when}</span>
-          <span>${L(a.what)}</span>
-        </div>`).join('')}
-    </div>`;
-
-  const dlBtn = `
-    <a href="uploads/Curriculum_Vitae.pdf" target="_blank" class="btn btn-primary" style="margin-left:auto">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"></path></svg>
-      ${L(UI.downloadPdf)}
-    </a>`;
+  const education = [[L(RESUME.degree), `<b>${L(RESUME.school)}</b>${when(L(RESUME.years))}<p>${L(RESUME.courses)}</p>`]];
+  const roles = RESUME.roles.map((r) => [L(r.role), `
+    <b>${L(r.org)}</b>
+    ${when(`${r.when} · ${L(r.place)}`)}
+    ${r.quip ? `<p class="quip">${r.quip}</p>` : ''}
+    ${r.bullets.length ? `<ul>${r.bullets.map((b) => `<li>${L(b)}</li>`).join('')}</ul>` : ''}`]);
+  const projects = PROJECTS.map((p) => [L(p.kind), `
+    <b>${L(p.title)}</b>
+    ${when(p.date)}
+    <p>${L(p.summary)}</p>
+    ${tagList(p.tags || [])}
+    <p class="links">
+      ${p.live ? `<a href="${p.live}" target="_blank" rel="noopener">${L(UI.liveSite)}</a>` : ''}
+      ${p.source ? `<a href="${p.source}" target="_blank" rel="noopener">${L(UI.sourceCode)}</a>` : ''}
+    </p>`]);
 
   return `
-  <div style="max-width:900px">
-    ${sectionHeader('05', L(UI.resumeTitle), dlBtn)}
-    ${band(L(UI.education), education, true, false)}
-    ${band(L(UI.experience), roles, false, false)}
-    ${band(L(UI.projectsTitle), projects, false, false)}
-    ${band(L(UI.skills), skills, false, false)}
-    ${band(L(UI.awards), awards, false, false)}
-    ${band(L(UI.activitiesTitle), activities, false, true)}
+  ${FILM.scene({ still: STILLS.resume, title: L(UI.resumeTitle), sub: L(UI.role) })}
+  <div class="page">
+    <p class="actions resume-pdf"><a href="uploads/Curriculum_Vitae.pdf" target="_blank" class="btn btn-primary">${L(UI.downloadPdf)}</a></p>
+    ${part(L(UI.education), education)}
+    ${part(L(UI.experience), roles)}
+    ${part(L(UI.projectsTitle), projects)}
+    ${part(L(UI.skills), RESUME.skills.map((s) => [L(s.group), s.items.map(L).join(', ')]))}
+    <section><h2 class="credits-title">${L(UI.awards)}</h2><ul class="awards">${RESUME.awards.map((a) => `<li>${L(a)}</li>`).join('')}</ul></section>
+    ${part(L(UI.activitiesTitle), ACTIVITIES.map((a) => [a.when, L(a.what)]))}
   </div>`;
 }
 
 function renderAbout() {
-  const paras = ABOUT.paras.map((p) => `<p style="margin:0 0 18px;font:400 19px/1.64 var(--font-body);text-wrap:pretty;max-width:58ch">${L(p)}</p>`).join('');
   return `
-  <div style="max-width:960px">
-    ${sectionHeader('06', L(UI.aboutTitle))}
-    <div class="about-grid" style="display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:48px;align-items:start">
-      <div>
-        ${paras}
+  ${FILM.scene({ still: STILLS.about, title: L(UI.aboutTitle), sub: L(HOME.headline) })}
+  <div class="page about">
+    <div class="prose">${ABOUT.paras.map((p) => `<p>${L(p)}</p>`).join('')}</div>
+    <aside>
+      <div class="portraits">
+        <img src="assets/portrait-garden.jpg" alt="Dinh Thai Tuan sitting among potted plants" width="840" height="1050">
+        <img src="assets/portrait-id.jpg" alt="ID photo of Dinh Thai Tuan" width="450" height="600" class="portrait-id">
       </div>
-      <aside class="about-aside" style="border-left:1px solid var(--color-divider);padding-left:22px;display:flex;flex-direction:column;gap:22px">
-        <div class="portraits">
-          <img src="assets/portrait-garden.jpg" alt="Dinh Thai Tuan sitting among potted plants" width="840" height="1050">
-          <img src="assets/portrait-id.jpg" alt="ID photo of Dinh Thai Tuan" width="450" height="600" class="portrait-id">
-        </div>
-        <div>
-          <div style="font:400 10px/1 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;opacity:.72;margin-bottom:10px">${L(UI.elsewhere)}</div>
-          <div style="display:flex;flex-direction:column;gap:7px;font:400 13px/1.5 var(--font-body)">
-            <a href="mailto:dinhthaituan48@gmail.com" style="text-decoration:none">dinhthaituan48@gmail.com</a>
-            <a href="https://github.com/SisypheanHUS" target="_blank" rel="noopener" style="text-decoration:none">github.com/SisypheanHUS</a>
-            <a href="https://www.linkedin.com/in/SisypheanHUS" target="_blank" rel="noopener" style="text-decoration:none">linkedin.com/in/SisypheanHUS</a>
-          </div>
-        </div>
-      </aside>
-    </div>
+      <div class="contacts">
+        <a href="mailto:dinhthaituan48@gmail.com">dinhthaituan48@gmail.com</a>
+        <a href="https://github.com/SisypheanHUS" target="_blank" rel="noopener">github.com/SisypheanHUS</a>
+        <a href="https://www.linkedin.com/in/SisypheanHUS" target="_blank" rel="noopener">linkedin.com/in/SisypheanHUS</a>
+      </div>
+    </aside>
   </div>`;
 }
 
 function renderNext() {
   const { focus, todo, vision } = NEXT;
-  const heading = (title) => `
-    <h3 style="margin:52px 0 0;padding-bottom:10px;border-bottom:1px solid var(--color-divider);font-weight:500;font-size:25px;letter-spacing:.005em;font-family:var(--font-heading)">${title}</h3>`;
-  const due = (by) => by ? `<span class="hill-due">${by}</span>` : '';
-
-  const focusBlock = focus ? `
-    <section class="hill">
-      <svg class="hill-slope" viewBox="0 0 900 340" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 340 V318 C 260 312 420 262 560 182 S 790 62 900 48 V340 Z"></path>
-      </svg>
-      <span class="hill-stone" aria-hidden="true"></span>
-      <div class="hill-text">
-        <span class="hill-kicker">${L(UI.nextFocus)}</span>
-        <div class="hill-title">${focus.title}</div>
-        ${focus.why ? `<p class="hill-why">${focus.why}</p>` : ''}
-        ${due(focus.by)}
-      </div>
-    </section>
-    ${focus.img ? `<img src="${focus.img}" alt="" style="width:100%;height:auto;margin-top:24px">` : ''}` : '';
+  const goal = focus ? `${L(UI.nextFocus)}: ${focus.title}${focus.by ? `, ${focus.by}` : ''}` : '';
 
   // Open items first; finished ones sink to the end, struck through.
-  const ROMAN = ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix', 'x', 'xi', 'xii'];
   const ordered = todo.filter((t) => !t.done).concat(todo.filter((t) => t.done));
-  const todoBlock = todo.length ? heading(L(UI.nextTodo)) + `
-    <div class="stones">${ordered.map((t, i) => `
-      <div class="stone${t.done ? ' done' : ''}">
-        <span class="stone-num">${ROMAN[i] || i + 1}</span>
-        <div class="stone-title">${t.title}</div>
-        ${t.note ? `<div class="stone-note">${t.note}</div>` : ''}
-        ${due(t.done ? L(UI.nextDone) : t.by)}
-      </div>`).join('')}
-    </div>` : '';
+  const items = ordered.map((t) => {
+    const when = t.done ? L(UI.nextDone) : t.by;
+    return `<li${t.done ? ' class="done"' : ''}><b>${t.title}</b>${t.note ? `<span>${t.note}</span>` : ''}${when ? `<span class="meta">${when}</span>` : ''}</li>`;
+  }).join('');
 
-  const visionBlock = vision.length ? heading(L(UI.nextVision)) + `
-    <div class="vision-board">${vision.map((v) => `
-      <figure>
-        <img src="${v.img}" alt="${v.cap || ''}" loading="lazy">
-        ${v.cap ? `<figcaption>${v.cap}</figcaption>` : ''}
-      </figure>`).join('')}
-    </div>` : '';
+  const board = vision.map((v) => `
+    <figure>
+      <img src="${v.img}" alt="${v.cap || ''}" loading="lazy">
+      ${v.cap ? `<figcaption>${v.cap}</figcaption>` : ''}
+    </figure>`).join('');
 
   return `
-  <div style="max-width:900px">
-    ${sectionHeader('07', L(UI.nextTitle))}
-    ${focusBlock + todoBlock + visionBlock || emptyState()}
+  ${HILL.scene(L(UI.nextTitle), goal)}
+  <div class="page">
+    ${focus && focus.why ? `<p class="lead">${focus.why}</p>` : ''}
+    ${focus && focus.img ? `<img src="${focus.img}" alt="">` : ''}
+    ${todo.length ? `<section>${sectionHead(L(UI.nextTodo))}<ul class="todo">${items}</ul></section>` : ''}
+    ${vision.length ? `<section>${sectionHead(L(UI.nextVision))}<div class="vision-board">${board}</div></section>` : ''}
   </div>`;
 }
 
@@ -418,49 +253,27 @@ function renderSearch() {
       .map((m) => ({ kind: g.name, title: m.title, excerpt: m.ref + ' · ' + m.formats, href: '#/materials' }))), []));
 
   const rows = results.map((r) => `
-    <a href="${r.href}" class="plain-link hover-tint" ${r.from ? `data-from="${r.from}"` : ''} style="display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;padding:16px 0;border-bottom:1px solid var(--color-divider)">
-      <span style="font:400 10px/1.6 var(--font-micro);letter-spacing:.14em;text-transform:uppercase;color:var(--color-accent)">${r.kind}</span>
-      <span style="display:flex;flex-direction:column;gap:4px">
-        <span style="font:600 17px/1.25 var(--font-heading)">${r.title}</span>
-        <span style="font:400 13px/1.5 var(--font-body);opacity:.68">${r.excerpt}</span>
-      </span>
+    <a href="${r.href}" class="post-row" ${r.from ? `data-from="${r.from}"` : ''}>
+      <span class="meta">${r.kind}</span>
+      <span><b>${r.title}</b><span>${r.excerpt}</span></span>
     </a>`).join('');
 
   return `
-  <div style="max-width:860px">
-    <div style="display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--color-divider);padding-bottom:12px;margin-bottom:26px">
-      <span style="font:500 15px/1 var(--font-heading);letter-spacing:.18em;text-transform:uppercase;color:var(--color-accent)">/</span>
-      <h2 style="margin:0;font-weight:500;font-size:34px;letter-spacing:.005em;font-family:var(--font-heading)">${L(UI.resultsFor)} “${state.query}”</h2>
-      <span style="margin-left:auto;font:400 12px/1 var(--font-body);opacity:.72">${results.length} ${L(UI.results)}</span>
-    </div>
-    ${rows}
-    ${results.length === 0 ? `<p style="font:400 14px/1.6 var(--font-body);opacity:.72;padding-top:18px">${L(UI.noResults)}</p>` : ''}
+  <div class="page">
+    ${sectionHead(`${L(UI.resultsFor)} “${esc(state.query)}”`, `<span class="meta">${results.length} ${L(UI.results)}</span>`)}
+    ${rows || `<p class="lead">${L(UI.noResults)}</p>`}
   </div>`;
 }
 
 /* ---------- chrome ---------- */
 
-function renderRail() {
+function renderNav() {
   const searching = state.query.trim().length > 1;
-  const links = NAV.map((n) => `
-    <a href="#/${n.id === 'home' ? '' : n.id}" class="navlink${state.page === n.id && !state.doc && !searching ? ' active' : ''}">
-      <span class="nav-ord">${n.num}</span><span>${L(n.label)}</span>
-    </a>`).join('');
-
-  document.getElementById('rail').innerHTML = `
-    ${links}
-    <div class="rail-rule"></div>
-    <div class="rail-contacts">
-      <a href="mailto:dinhthaituan48@gmail.com" class="quiet-link">dinhthaituan48@gmail.com</a>
-      <a href="https://github.com/SisypheanHUS" target="_blank" rel="noopener" class="quiet-link">GitHub / SisypheanHUS</a>
-      <a href="https://www.linkedin.com/in/SisypheanHUS" target="_blank" rel="noopener" class="quiet-link">LinkedIn / SisypheanHUS</a>
-      <span style="opacity:.72">Hanoi, Vietnam</span>
-    </div>
-    <div class="rail-sprig">${FLOWERS.rail}</div>`;
+  document.getElementById('nav').innerHTML = NAV.map((n) => `
+    <a href="#/${n.id === 'home' ? '' : n.id}"${state.page === n.id && !searching ? ' aria-current="page"' : ''}>${L(n.label)}</a>`).join('');
 }
 
 function renderChrome() {
-  document.getElementById('brand-role').textContent = L(UI.role);
   document.getElementById('search-input').placeholder = L(UI.search);
   document.getElementById('footer-motto').textContent = L(UI.builtWith);
   document.getElementById('footer-credits').textContent = L(UI.flowerCredits);
@@ -501,7 +314,7 @@ function renderComments(slug) {
       <label class="comments-field"><span>${L(UI.commentText)}</span><textarea name="text" rows="4" maxlength="2000" required></textarea></label>
       <label class="comments-trap" aria-hidden="true">Website<input name="website" tabindex="-1"></label>
       <div class="comments-actions">
-        <button type="submit" class="btn btn-secondary">${L(UI.commentSend)}</button>
+        <button type="submit" class="btn">${L(UI.commentSend)}</button>
         <span class="comments-status"></span>
       </div>
     </form>
@@ -562,7 +375,7 @@ function mountComments() {
 
 function render() {
   renderChrome();
-  renderRail();
+  renderNav();
   const view = document.getElementById('view');
   const searching = state.query.trim().length > 1;
 
@@ -582,13 +395,16 @@ function render() {
   else if (state.page === 'next') html = renderNext();
   else html = renderHome();
 
-  // Long reading gets a fainter shadow (styles.css).
-  document.body.classList.toggle('reading', !!state.doc && !searching);
   view.innerHTML = html;
+  FILM.playReel();
+  HILL.mount();
+  HILL.wake();
   typeset();
   if (locked) POST_LOCK.mount(render);
   else if (state.doc && !searching) mountComments();
 }
+
+let reelAt = 0; // how far into the blog reel the reader was
 
 function route() {
   const h = location.hash;
@@ -596,12 +412,14 @@ function route() {
   const parts = (h || '#/').slice(2).split('/').filter(Boolean);
   const page = parts[0] || 'home';
   const valid = NAV.some((n) => n.id === page);
+  if (state.page === 'blog' && !state.doc) reelAt = scrollY;
+  const resume = state.page === 'blog' && state.doc && page === 'blog' && !parts[1];
   state.page = valid ? page : 'home';
   state.doc = (page === 'blog' && parts[1]) ? parts[1] : null;
   state.query = '';
   document.getElementById('search-input').value = '';
   render();
-  window.scrollTo(0, 0);
+  window.scrollTo(0, resume ? reelAt : 0);
 }
 
 /* ---------- events ---------- */
@@ -620,6 +438,7 @@ document.addEventListener('click', (e) => {
     state.tag = chip.dataset.tag;
     render();
   }
+  if (e.target.closest('#skip-reel')) document.getElementById('all-posts').scrollIntoView();
   // A link to the hash we are already on fires no hashchange event,
   // which would leave a search overlay stuck — re-route by hand.
   const link = e.target.closest('a[href^="#/"]');
