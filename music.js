@@ -1,9 +1,9 @@
-/* Background music: "Đôi Bờ" (KraziNoyze ft. BlakRay, DSK) streamed through the SoundCloud widget,
+/* Background music: "Đôi Bờ" (Trúc Nhân) streamed through the SoundCloud widget,
    so no audio file lives in this repo. Browsers refuse sound before the visitor interacts, so it starts
    on the first click. Turning it off is remembered for the next visit. */
 
 (() => {
-  const TRACK = 'https://soundcloud.com/tr-nh-tr-n-quang-th-ng/doi-bo-krazinoyze-ft-blakray-dsk';
+  const TRACK = 'https://soundcloud.com/t-tr-n-606695020/truc-nhan-doi-bo-320-kbps';
   const KEY = 'music-off';
   const box = document.getElementById('music');
   const button = box.querySelector('button');
