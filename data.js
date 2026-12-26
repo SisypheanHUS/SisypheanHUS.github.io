@@ -125,7 +125,7 @@ const HOME = {
 
 const POSTS = [
   {
-    slug: 'om-lay-nhung-gi-con-ven-nguyen', private: true, date: '2026-12-21', read: '7 photos', tags: ['life', 'diary', 'hà nội', 'tiếng việt'],
+    slug: 'om-lay-nhung-gi-con-ven-nguyen', date: '2026-12-21', read: '7 photos', tags: ['life', 'diary', 'hà nội', 'tiếng việt'],
     title: 'Ôm lấy những gì còn vẹn nguyên',
     excerpt: '',
     body: [
@@ -143,7 +143,7 @@ const POSTS = [
     ]
   },
   {
-    slug: 'dung-lai-o-hue', private: true, date: '2026-12-20', read: '20 photos', tags: ['life', 'diary', 'huế', 'tiếng việt'],
+    slug: 'dung-lai-o-hue', date: '2026-12-20', read: '20 photos', tags: ['life', 'diary', 'huế', 'tiếng việt'],
     title: 'Dừng lại ở Huế',
     excerpt: '',
     body: [
