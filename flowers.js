@@ -3,9 +3,9 @@
    small fixed sprig at the end of every page. */
 
 const FLOWERS = (() => {
-  function bloom(name, { w, o = 0.85, r = 0, flip = false, deep = false, pos = '' }) {
-    const vars = `--w:${w}px;--o:${o};--r:${r.toFixed(1)}deg;--f:${flip ? -1 : 1};${pos}`;
-    return `<img src="assets/flowers/${name}.webp" alt="" class="bloom${deep ? ' bloom-deep' : ''}" style="${vars}">`;
+  function bloom(name, { w, o = 0.85, r = 0, flip = false }) {
+    const vars = `--w:${w}px;--o:${o};--r:${r.toFixed(1)}deg;--f:${flip ? -1 : 1}`;
+    return `<img src="assets/flowers/${name}.webp" alt="" class="bloom" style="${vars}">`;
   }
 
   const footer = [
