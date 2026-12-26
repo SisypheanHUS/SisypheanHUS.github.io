@@ -125,94 +125,61 @@ const HOME = {
 
 const POSTS = [
   {
-    slug: 'om-lay-nhung-gi-con-ven-nguyen', private: true, date: '2026-12-21', read: '8 min read', tags: ['life', 'diary', 'hà nội', 'tiếng việt'],
+    slug: 'om-lay-nhung-gi-con-ven-nguyen', private: true, date: '2026-12-21', read: '7 photos', tags: ['life', 'diary', 'hà nội', 'tiếng việt'],
     title: 'Ôm lấy những gì còn vẹn nguyên',
-    excerpt: 'Bốn giờ sáng, tàu thả tôi xuống ga Hà Nội như người ta bỏ quên một cái giỏ đệm trên sân ga.',
+    excerpt: '',
     body: [
-      { p: '<em>21/12/2026, 4 giờ sáng, ga Hà Nội</em>' },
-      { img: 'assets/ha-noi-2026/ban-do.jpg', cap: '3 giờ 09 sáng. Còn 23 km, 35 phút nữa là tới ga.' },
-      { p: 'Bốn giờ sáng, tàu thả tôi xuống ga Hà Nội như người ta bỏ quên một cái giỏ đệm trên sân ga. Mười mấy tiếng từ Huế ra, tôi không ăn gì. Không phải buồn tới mức bỏ ăn, chỉ là không muốn. Vậy mà đĩa cơm rang thập cẩm trước cửa ga lại ngon tới mức tôi muốn kêu thêm đĩa nữa, kiểu như cái bụng nó đã chờ, chỉ có cái đầu là chưa chịu.' },
+      { img: 'assets/ha-noi-2026/ban-do.jpg' },
       { pair: [
-        { img: 'assets/ha-noi-2026/ga-ha-noi.jpg', cap: 'Ga Hà Nội, gần 4 giờ sáng.' },
-        { img: 'assets/ha-noi-2026/com-rang.jpg', cap: 'Cơm rang thập cẩm, thêm chút tương ớt.' }
+        { img: 'assets/ha-noi-2026/ga-ha-noi.jpg' },
+        { img: 'assets/ha-noi-2026/com-rang.jpg' }
       ] },
-      { p: 'Bên lề đường, một anh tài xế đốt bếp lửa nhỏ, ngồi chồm hổm rót trà. Lửa liếm lên đỏ một khoảng sương. Tôi đứng nhìn mà thèm, thèm cái ấm, thèm luôn cái thong thả của người ta. Nhưng ai lại đi tới ngồi xuống bên bếp lửa của người lạ, rồi kể cho người ta nghe cả một mớ lòng mình. Nên tôi đứng đó, tay thọc túi quần, không muốn về nhà mà cũng chẳng biết đi đâu. Lạnh tới mức mấy ngón tay hổng chịu chui ra gõ phím, nên những dòng này tôi nói cho cái điện thoại nó ghi giùm.' },
-      { p: 'Trên tàu, tôi ngồi nghĩ. Nghĩ về Huế, về mấy chuyện vừa rồi, về chuyện mình nên làm gì với chúng. Hôm qua tôi viết về Huế một lần rồi. Mà người ta đâu có nghĩ xong một chuyện chỉ bằng một lần viết. Nghĩ thêm thì thấy thêm, thấy thêm thì đành chịu thêm vài thứ.' },
-      { img: 'assets/ha-noi-2026/ve-tau.jpg', cap: 'SE10, Huế – Hà Nội, toa 1, ghế 57.' },
-      { p: 'Đêm thứ Sáu ở Huế, tụi tôi ăn lẩu bò, rồi ra ngồi bên sông Hương. Nói chuyện cũ, chuyện đang, chuyện chưa tới. Ngồi lâu tới mức nước sông chắc cũng thuộc giọng hai đứa. Cái bình yên đêm đó, lâu lắm rồi tôi mới gặp lại, như gặp lại người quen cũ ngoài chợ, mừng mà không dám chào lớn. Nếu được ở gần, chắc tôi sẽ dành nhiều thời gian cho người ấy lắm. Bởi những gì người ta cho tôi, chưa có món nào là xấu. Còn nếu trong mắt người ta, tôi từng làm điều gì nghe như tiêu cực, thì không phải đâu. Lòng tôi chưa từng có thứ đó.' },
-      { p: 'Một năm năm tháng mới gặp lại. Đếm số lần gặp nhau thì xài chưa hết mười ngón tay. Hồi đó người ta rủ đi chơi, tôi lắc đầu. Giờ muốn gặp thì đường xa, người bận, dịp không còn. Lớn lên, có những người cứ trôi ra xa dần, mình đứng trên bờ mà nhìn thôi.' },
+      { img: 'assets/ha-noi-2026/ve-tau.jpg' },
       { pair: [
         { img: 'assets/ha-noi-2026/nguoi-nhen.jpg', cap: 'Tranh: avacadorable.' },
         { img: 'assets/ha-noi-2026/tam-anh.jpg', cap: 'Tranh: avacadorable.' }
       ] },
-      { p: 'Tôi vốn dở chuyện nói thương. Có thể lặn lội cả quãng đường dài để gặp một người, tới nơi rồi thì ngồi im, chỉ biết hưởng cái khoảnh khắc được ngồi bên cạnh. Giữ khư khư mấy thứ quý trong lòng, mà không nói thì ai biết. Chắc tôi phải kiếm một người làm mình thấy đủ yên để nói, hoặc tự tập mà nói, hoặc cứ vầy hoài, hoặc đợi ai đó hiểu giùm. Người này chắc cũng hiểu, chỉ là người ta cũng cần một cái gì đó từ phía tôi. Tại tôi chưa lớn đủ, vậy thôi.' },
       { img: 'assets/ha-noi-2026/hoang-tu-be.jpg', cap: 'Saint-Exupéry, Hoàng tử bé, bản dịch Bùi Giáng.' },
-      { p: 'Rồi tôi gửi một tin nhắn. Không có hồi âm. Tôi biết vì sao. Tôi cũng biết mình hơi ích kỷ, vì mấy dòng đó chắc làm người ta khó xử. Nhưng có những câu phải nói ra cho xong, để mình có được một câu trả lời, kể cả khi câu trả lời là im lặng. Tôi đã chọn cách nói nhẹ nhất mà mình nghĩ ra. Và tôi tôn trọng cái im lặng đó, như tôn trọng một cánh cửa người ta đã khép. Chỉ là buồn. Buồn vì chắc không còn đêm nào ngồi bên sông như vậy nữa. Mai mốt tôi đi xa, ngày về còn chưa biết.' },
-      { p: 'Biết là phải chấp nhận, phải sống tiếp. Mà biết là một chuyện, còn cảm xúc thì nó vẫn nằm đó, lì lợm như vết ố trên áo, phải đợi nhiều lần nắng mới phai. Người ta nói cảm xúc ở với tôi lâu hơn ở với người khác. Tôi cũng ngồi ngẫm về nó nhiều hơn người ta, nên cũng dễ bị nó cuốn hơn. Chưa kịp nghĩ gì, chân đã chạy mất. Phải tập giữ mình lại thôi. Mà nói chớ, dạo này sao tôi càng lúc càng giống một người từng quen. Quen ai giống nấy, đúng thiệt. Chắc lần sau phải quen ai đó thủ khoa toàn quốc hay tiến sĩ gì đó cho bớt dại. Nói giỡn vậy thôi, chớ sau mỗi người, tôi cũng khôn ra một chút. Chỉ là chưa đủ.' },
-      { p: 'Vậy đó. Tôi chịu thua vài chuyện, hiểu ra vài chuyện, và tha cho mình một phần những dại khờ đã làm. Tương lai thì chưa chắc. Nhưng trước mặt còn cả đống việc: nộp bổ sung giấy tờ APS cho xong uni-assist để qua Đức, thi IELTS, dọn nhà, lên gặp thầy viết nốt bài báo, làm freelance, kiếm việc mới, học toán, và cả mấy việc còn chưa kịp nhớ ra. Lạ là lúc này nhìn đống việc đó, tôi không thấy ngán. Thấy nó đẹp, như mấy viên gạch để mình bước qua những ngày tới cho khỏi rỗng. Còn việc để làm, tức là ngày mai còn có lý do để thức dậy. Vài bữa nữa tôi dọn dẹp xong ở Hà Nội thì về nhà, ở với gia đình một hai tuần, rồi chắc lại đi đâu đó dăm ba bữa.' },
-      { p: 'Trước khi thôi, tôi gửi vài lời cho mấy người.' },
-      { p: '<strong>Gửi chị, người em gặp lại ở Huế.</strong> Có một điều em không dám nói trong tin nhắn, vì thấy mình không còn tư cách để nói. Nếu có chuyện gì em giúp được, chị cứ tìm em. Cách này hay cách khác, em sẽ ráng hết sức. Em đã lỡ một lần rồi. Em biết đó vốn chẳng phải phần của em, chỉ là em muốn thấy chị cười, cười thiệt lòng. Mấy lời khác, em gửi chị hết rồi.' },
-      { p: 'Còn một điều, em giấu trong lòng lâu lắm rồi, chắc chỉ dám mở ra một chút ở đây thôi. Nếu được ở gần, em sẽ dành cho chị nhiều thời gian lắm. Em sẽ ở bên chị, lo cho chị, thương chị bằng hết những gì em có. Chắc em cũng sẽ cư xử khác đi nhiều. Nhưng em biết mình không ở lại được. Nên dù có lúc em bốc đồng, có lúc để lòng mình chạy xa quá, em vẫn ráng ghìm lại, và mấy lời muốn nói thì em nuốt vô. Tại em biết mình chưa làm được trọn vẹn những gì em muốn làm cho chị. Nếu chị có đọc tới đây, em chỉ mong chị biết là em đã thương chị nhiều lắm. Vậy thôi.' },
-      { p: '<strong>Gửi Hiển.</strong> Cảm ơn mày mấy lời khuyên, cảm ơn mày đã đi cùng tao mấy ngày qua. Không có mày, chắc tao còn phải vấp thêm nhiều lần nữa mới tự hiểu. Ai nói gì kệ họ, tao vẫn tin mày là người tuyệt vời. Cần gì thì cứ nói, tao giúp được tới đâu tao giúp tới đó.' },
-      { p: '<strong>Gửi Mạnh.</strong> Có hồi tao không ưa mày lắm, vì mày chơi game mà nói nhiều quá, nghe riết bực mình, nên tao dọn đi. Chớ ghét thì chưa bao giờ. Rồi tới lượt tao đau những cái đau giống mày, tao mới hiểu mày. Nỗi đau nào cũng giống nhau, chỉ là mỗi người đau một kiểu. Mày là người tốt, tao quý mày. Thôi đừng tự hành mình nữa, buông mấy vết thương đó xuống mà đi tiếp.' },
-      { p: '<strong>Gửi chị gái.</strong> Cảm ơn chị mấy lời khuyên. Hồi trước em chưa hiểu chị bao nhiêu, giờ thì hiểu hơn một chút. Những gì em tính làm cho chị, em vẫn làm, vì chị đáng được vậy, vì chị là chị của em. Chị đâu cần làm gì hết, chỉ cần là chị của em thôi.' },
-      { p: '<strong>Gửi Huy.</strong> Tới giờ tao vẫn chưa hiểu mày. Nhưng mày vui lên đi. Tao sẽ ráng đi chơi với mày nhiều hơn trong mấy tháng còn ở đây, vì tao cũng chẳng biết làm gì khác cho mày vui hơn.' },
-      { p: '<strong>Và lời cuối</strong>, cho một người tôi không muốn nhắc tên, người tôi từng gọi là anh mà đâu phải anh. Giờ thì tôi cũng chẳng còn tư cách gọi vậy nữa. Em biết dạo này đời anh đang rối như nùi chỉ. Nhưng em không muốn chen vô làm nó rối thêm. Ngó lại, em không chắc sự có mặt của em có giúp được gì cho anh, hay chỉ làm mọi thứ tệ thêm. Em cũng không chắc những gì em hiểu về anh có đúng. Mà dù sao, em vẫn quý khoảng thời gian đó. Nó làm em hao mòn cả người lẫn hồn, làm em tốn không biết bao nhiêu lít nước muối, vậy mà ngó lại vẫn thấy vui. Em chưa giận ai quá một tháng bao giờ, chắc trừ bố em.' },
-      { p: 'Em không cần anh làm gì hết, chỉ mong anh sống cho tử tế với mình. Anh hay ngoái lại sau lưng quá. Biết anh không ưa nghe khuyên, nhưng em cứ khuyên: xóa đi. Mấy thứ không cần giữ thì xóa sạch, rồi sống một đời mới. Em từng y như anh. Mà xóa rồi em mới thấy mình thương quá khứ hơn, vì cái gì còn sót lại trong trí nhớ mới là cái thiệt sự đáng giữ. Ngó tới trước đi anh. Tìm cái yên trong lòng mình, đừng đi tìm nó ở người khác hay trong mấy thứ anh còn cất giữ. Em giờ chẳng còn gì với anh ngoài mong anh vui. Em biết anh giỏi, mà nói thiệt, anh cũng không bình thường lắm đâu. Nhưng em hiểu mấy nỗi đau của anh. Chắc em cũng từng đi qua hết rồi, chỉ là mỗi đứa đối diện một kiểu, nên giờ thành hai người mang hai kiểu sẹo khác nhau. Lời khuyên với lời chúc của em, vậy thôi.' },
-      { p: 'Nhờ một người, tôi cũng hiểu ra vài điều về thương. Thương một người đâu nhất thiết phải ở cạnh, phải thành người yêu, thì cái tình đó mới đáng trân trọng. Được ở bên nhau mà thương, chắc là cái thương hạnh phúc nhất. Nhưng còn một kiểu thương khác, lặng hơn: chỉ đứng ngó người ta vui, ủng hộ người ta làm hết những gì người ta muốn, rồi dõi theo quãng đường người ta đi. Như người đứng trên bờ ngó chiếc ghe xa dần, không kêu ghe quay lại, chỉ mong gió thuận. Còn người ta cho mình được chút gì, một bữa lẩu, một đêm ngồi bên sông, thì mình nhận lấy, hưởng cho trọn, không mong cầu thêm gì nữa. Thương vậy cũng là thương. Có khi còn thương được lâu hơn.' },
-      { p: 'Còn ai đang đọc tới đây, những người tôi từng thương, đang thương và sẽ thương: mong mọi người vui và yên. Tôi không xin gì hơn. Nhớ thương mình nhiều nhiều một chút.' },
-      { p: 'Giờ thì về ngủ. Ba ngày, mà thiệt ra là hai tuần lộn xộn, đủ rồi. Tôi đã đặt xuống mấy thứ nặng trên vai, cho phép mình dịu lại với chính mình, thấy ra cái gì mới thiệt sự đáng giữ, và cái gì bấy lâu mình tin mù quáng. Mai thức dậy, tôi sẽ thôi nghĩ về chúng, lo làm mấy việc đang chờ. Cứ để chúng ngủ yên trong mấy dòng này. Bữa nào muốn ngó lại, tôi biết chúng vẫn nằm đó, vẹn nguyên.' }
     ]
   },
   {
-    slug: 'dung-lai-o-hue', private: true, date: '2026-12-20', read: '7 min read', tags: ['life', 'diary', 'huế', 'tiếng việt'],
+    slug: 'dung-lai-o-hue', private: true, date: '2026-12-20', read: '20 photos', tags: ['life', 'diary', 'huế', 'tiếng việt'],
     title: 'Dừng lại ở Huế',
-    excerpt: 'Tới Huế, tôi dừng lại một chút, chậm lại một chút, ngó lại mình đôi điều.',
+    excerpt: '',
     body: [
-      { p: '<em>Huế, 20/12/2026</em>' },
-      { p: 'Trong lòng tôi lúc này lộn xộn như cái rổ đồ chưa kịp xếp. Tôi cũng không rõ mình đang nghĩ gì. Hai ngày vừa rồi dài lắm. Với người khác chắc nó ngắn thôi, hai ngày thì có bao nhiêu đâu, nhưng với tôi thì dài. Dài đủ để tôi lôi hết mấy dự định sắp tới ra mà ngó lại từng cái, coi mình sẽ làm chúng ra sao. Tôi thấy may vì mình đã tới đây.' },
-      { img: 'assets/hue-2026/ga-hue.jpg', cap: 'Ga Huế, 18 tháng 12.' },
+      { img: 'assets/hue-2026/ga-hue.jpg' },
       { pair: [
-        { img: 'assets/hue-2026/tren-tau.jpg', cap: 'Trên tàu, hai chiếc ghế trống và một đôi chân thảnh thơi.' },
-        { img: 'assets/hue-2026/buoc-chan.jpg', cap: '10.444 bước, 7,13 km, trong một ngày thứ Sáu.' }
+        { img: 'assets/hue-2026/tren-tau.jpg' },
+        { img: 'assets/hue-2026/buoc-chan.jpg' }
       ] },
-      { p: 'Trước đó, mỗi lần nghĩ tới mấy việc định làm, tôi vẫn còn lấn cấn. Chọn hướng nào thì tôi biết sẽ làm gì với hướng đó. Cái khó là chọn hướng nào. Không biết nên gọi là may hay xui, tôi có nhiều đường quá: ở lại làm cho một công ty rất tốt, học thạc sĩ ở Viện Hàn lâm, đi nước ngoài, hay về quê sống một đời bình yên. Đường nào tôi cũng thấy tốt. Đường này có thể nhiều tiền hơn đường kia, nhưng tôi không nghĩ có đường nào hơn đường nào. Cái làm tôi chần chừ là chuyện khác: đi rồi thì mình sẽ làm gì với những thứ xảy ra sau đó, và cái gì sẽ làm mình khỏi hối hận. Tôi vẫn sống, vẫn ráng hết sức để khỏi hối hận. Vậy mà chưa lần nào tôi kiếm được một câu trả lời cho trọn. Mấy chuyện tôi đã làm, đang làm và sẽ làm, chuyện nào cũng tới một cách tình cờ, lộn xộn. Lạ là ngó lại thì chẳng có gì làm tôi hối hận thiệt sự. Có chăng là vài chuyện, mà chắc vài năm nữa ngó lại cũng hết.' },
       { pair: [
-        { img: 'assets/hue-2026/truong-tien.jpg', cap: 'Cầu Trường Tiền, đổi màu liên tục, như tôi dạo này.' },
-        { img: 'assets/hue-2026/den-do.jpg', cap: 'Đèn đỏ. Ai cũng phải dừng một chút.' }
+        { img: 'assets/hue-2026/truong-tien.jpg' },
+        { img: 'assets/hue-2026/den-do.jpg' }
       ] },
-      { p: 'Đó là hồi trước. Còn dạo gần đây, tôi hối hận thiệt, vì vài chuyện mà chính cái sai của tôi để nó xảy ra. Chắc tôi phải đổi nhiều lắm, đổi cách nhìn, đổi cách đi tới một chuyện. Sống vầy hoài không được. Gần đây tôi thấy mình như bếp hết lửa. Không còn mấy hứng để làm mấy việc mình muốn, vì thấy ổn rồi, vầy là đủ rồi. Mà tôi từng thấy ổn với chuyện đó thiệt. Tôi cũng chẳng thấy gì sai, sau một quãng dài ráng sức, đổ vô đó bao nhiêu sức khỏe, thời gian, mấy mối quan hệ, mấy chuyến đi lẽ ra mình được đi. Tôi nghĩ mình cũng đáng được nghỉ chút. Có điều, nghỉ hơi quá tay, nghỉ tới mức đổi luôn cách mình làm vài thứ. Biết vậy, nên tôi biết không thể cứ để vầy mãi. Phải làm tốt hơn, cho mấy chuyện đang tới. Chắc tới lúc phải lớn thiệt rồi. Tỉnh táo hơn, và chịu trách nhiệm cho đàng hoàng với mấy quyết định của mình.' },
       { img: 'assets/hue-2026/bui-giang.jpg', cap: 'Bùi Giáng. Ảnh: Tia Sáng, bài của Võ Anh Vũ.' },
-      { p: 'Sắp tới, tôi sẽ nghiêm túc hơn với mấy dự định riêng: học tiếng Đức, học tiếng Anh, học toán. Ngồi xuống mà làm thiệt, chớ không phải nghĩ cho có. Chắc tôi cũng sẽ đi nhiều hơn: đi trekking, leo núi, thử mấy thứ mình tò mò từ lâu như bắn cung, kiếm đạo, bắn súng. Mấy thứ đó tôi chưa bao giờ cho phép mình đụng tới, vì có một phần trong tôi thấy mình chưa xứng. Thấy mình ráng còn chưa đủ.' },
       { pair: [
-        { img: 'assets/hue-2026/tha-luoi.jpg', cap: 'Người thả lưới trên sông Hương, giữa những vệt đèn.' },
-        { img: 'assets/hue-2026/duong-pho.jpg', cap: 'Biểu diễn đường phố, một chiếc mũ và vài khán giả.' }
+        { img: 'assets/hue-2026/tha-luoi.jpg' },
+        { img: 'assets/hue-2026/duong-pho.jpg' }
       ] },
-      { p: 'Tôi cũng sẽ nghĩ kỹ hơn về những ngày ở Đức, và xa hơn chút nữa. Ở đó làm gì thì tôi biết chớ. Học thạc sĩ. Trong lúc học thì kiếm một chân working student, kiểu vừa học vừa thực tập để có tiền. Không thì làm trợ giảng cho giáo sư, hay làm tạp vụ cũng được. Tôi tin mình kiếm được việc. Hai năm sau, nếu được, tôi học lên tiến sĩ. Dĩ nhiên hai năm là đủ để mọi thứ đổi khác nhiều, nhưng tôi thấy vậy cũng là khôn. Tôi có thể xin việc rồi ở lại lấy quốc tịch, qua một nước khác ở châu Âu học tiến sĩ, hoặc về Việt Nam. Đường thì nhiều. Có điều đường nào cũng quy về một chỗ: mình nghiêm túc với nó tới đâu. Nói thiệt, hướng tôi thấy chắc ăn nhất là làm actuary ở mấy ngân hàng bên Đức, vì tôi tính học toán kinh tế. Coi như đó là con đường yên ổn nhất mà tôi có thể chọn lúc này. Mà đời thì đổi hoài, nên tôi để nó trôi. Chỉ cần sửa soạn hành trang cho đủ, để cơ hội nào tới thì mình còn kịp chụp. Tôi tin rồi sẽ ổn, với những người đang ở cạnh tôi lúc này, và với những gì tôi đang có trong mình.' },
-      { img: 'assets/hue-2026/ca-phe.jpg', cap: 'Quán cà phê bên kia hàng rào, nhìn từ phía tối.' },
-      { p: 'Tới Huế, tôi dừng lại một chút, chậm lại một chút, ngó lại mình đôi điều. Chuyến đi như cho tôi một hơi thở, để lượm lại từng mảnh suy nghĩ rơi vãi khắp nơi mà mình không hay. Mấy điều đã ngộ ra từ trước, tôi cũng gom về, biến thành của mình. Tôi thấy ra vài thứ thiệt sự quan trọng: mấy con người, mấy lựa chọn mà mình phải nghĩ tới nghiêm túc hơn, có trách nhiệm hơn. Tôi nhận ra bấy lâu nay mình thu mình trong cái vỏ lâu quá. Ở trong đó ấm thì có ấm, mà cũng vì vậy tôi lỡ nhiều thứ, lớn chậm hơn người ta. Nhưng lúc này, tôi đang tin, tin một cách sáng sủa, vào mấy chuyện sắp tới.' },
+      { img: 'assets/hue-2026/ca-phe.jpg' },
       { pair: [
-        { img: 'assets/hue-2026/ven-song.jpg', cap: 'Một tối ven sông. Có người ngồi một mình, cúi xuống trang giấy.' },
-        { img: 'assets/hue-2026/bai-co.jpg', cap: 'Bãi cỏ ven sông, tối 18 tháng 12.' }
+        { img: 'assets/hue-2026/ven-song.jpg' },
+        { img: 'assets/hue-2026/bai-co.jpg' }
       ] },
       { pair: [
-        { img: 'assets/hue-2026/bo-con.jpg', cap: 'KOI Thé, một chỗ mà tôi từng đến với một người rất quan trọng.' },
-        { img: 'assets/hue-2026/pamed.jpg', cap: 'Nơi chị ấy từng làm việc.' }
+        { img: 'assets/hue-2026/bo-con.jpg' },
+        { img: 'assets/hue-2026/pamed.jpg' }
       ] },
-      { img: 'assets/hue-2026/cong-truong.jpg', cap: 'Guess why I’m here.' },
-      { p: 'Ngay trước khi ngồi viết mấy dòng này, tôi vừa sửa xong bản thảo bài báo theo nhận xét của phản biện. Tôi cũng đã đặt được một phòng trọ mới, chỗ mà tôi nghĩ hợp hơn với mấy dự định sắp tới. Về Hà Nội, tôi sẽ thưa với cô chủ nhà rồi dọn đi. Lên Viện Hàn lâm gặp thầy, viết tiếp bài báo đang dang dở. Quay lại phòng gym, lo cho cái thân mình nhiều hơn. Có người bạn từng nói tôi nên tập thương mình, tập thấy đủ từ trong lòng thay vì đi kiếm nó ở người khác. Chắc học nấu ăn cũng là một cách. Đó là một thứ hay mà tôi bỏ lỡ. Nói vậy chớ tôi biết nấu, chỉ là chưa ngon lắm.' },
-      { img: 'assets/hue-2026/sala.jpg', cap: 'Bữa trưa ở quán chay Sala, cạnh hồ nước.' },
+      { img: 'assets/hue-2026/cong-truong.jpg' },
+      { img: 'assets/hue-2026/sala.jpg' },
       { pair: [
-        { img: 'assets/hue-2026/mon-chien.jpg', cap: 'Tàu hũ non chiên xù.' },
-        { img: 'assets/hue-2026/goi-nam.jpg', cap: 'Gỏi nấm, bánh tráng mè.' }
+        { img: 'assets/hue-2026/mon-chien.jpg' },
+        { img: 'assets/hue-2026/goi-nam.jpg' }
       ] },
-      { p: 'Sắp tới tôi sẽ ở chung với Mạnh. Dạo này chẳng hiểu sao hai đứa nói chuyện với nhau hoài. Tôi quý nó hơn bao giờ hết. Bữa trước đi chơi với chị, tôi được thử bắn cung, thích lắm. Về Hà Nội chắc tôi kiếm chỗ tập. Chắc vui. Còn dang dở nhiều thứ thiệt, mà cũng còn nhiều thứ để ngóng. Tôi mong chín tháng còn lại ở Việt Nam được trọn, và mình dành được nhiều thời gian nhất cho những người mình thương.' },
-      { p: 'Tôi ra Huế để gặp một người lâu lắm rồi chưa gặp, mà rất muốn gặp. Coi bộ cuộc gặp không suôn sẻ mấy. Nhưng tôi mong chị cũng có một ngày đi chơi vui với tôi. Gặp được chị, tôi yên lòng phần nào về mấy thứ còn ngổn ngang trong mình. Tôi mong chị luôn bình an, vui, khỏe, có thật nhiều hạnh phúc, gặp thật nhiều may. Tôi cũng mong chị biết lo cho mình hơn, giữ sức khỏe hơn. Tôi nghĩ chị cũng đang làm vậy, chỉ là chưa được tốt lắm, ít ra là nhìn từ phía tôi. Tôi mong trong lúc chị đi kiếm những thứ mình muốn, mình mơ, chị đừng quên ngó lại mình một chút. Tôi muốn gửi chừng đó thôi. Bình an nha chị.' },
-      { img: 'assets/hue-2026/mu-bao-hiem.jpg', cap: 'Chị ấy đây nè.' },
-      { p: 'Bữa nay vậy thôi. Cảm ơn Huế, và cảm ơn một người cũng ở Huế, đã giúp tôi thấy ra mấy điều này. Em cảm ơn.' },
+      { img: 'assets/hue-2026/mu-bao-hiem.jpg' },
       { pair: [
-        { img: 'assets/hue-2026/meo.jpg', cap: 'Lúc gặp con mèo này, chị ấy bảo: “Ê, con mèo này hiền lắm, bế nó đi.” Rồi chị ấy nghịch, nó chạy đi mất. Chạy đi đâu rồi thì tôi không nhớ lắm.' },
-        { img: 'assets/hue-2026/cho.jpg', cap: 'Bạn nhỏ đi ngang qua, 18 tháng 12.' }
+        { img: 'assets/hue-2026/meo.jpg' },
+        { img: 'assets/hue-2026/cho.jpg' }
       ] }
     ]
   },
