@@ -593,19 +593,19 @@ const PUBS = [
     kind: 'Oral', date: '2026-08-30',
     authors: 'D. T. Tuan, N. T. Hieu, A. I. Vodchits, V. A. Orlovich, P. H. Minh, V. Duong (2026)',
     title: 'Raman spectroscopic identification of chemicals using a closed-form Bayesian marginal likelihood',
-    venue: 'FEE 2026 – National Conference on High-Tech Applications in Practice, Military Institute of Science and Technology, Hanoi (9 Oct 2026). <a href="uploads/papers/fee-2026-bayesian-raman.pdf" target="_blank" rel="noopener" style="color:var(--color-accent)">Paper PDF</a> · <a href="uploads/papers/fee-2026-slides.pdf" target="_blank" rel="noopener" style="color:var(--color-accent)">Slides PDF</a>'
+    venue: 'FEE 2026 – National Conference on High-Tech Applications in Practice, Military Institute of Science and Technology, Hanoi (9 Oct 2026). <a href="uploads/papers/fee-2026-bayesian-raman.pdf" target="_blank" rel="noopener">Paper PDF</a> · <a href="uploads/papers/fee-2026-slides.pdf" target="_blank" rel="noopener">Slides PDF</a>'
   },
   {
     kind: 'Poster', date: '2026-08-30',
     authors: 'D. T. Tuan, N. T. Hieu, P. H. Minh, V. Duong (2026)',
     title: 'Raman peak matching for component detection in compounds',
-    venue: '14th International Conference on Photonics and Applications (ICPA-NCOS 14). <a href="uploads/papers/icpa-ncos-14-peak-matching.pdf" target="_blank" rel="noopener" style="color:var(--color-accent)">Paper PDF</a> · <a href="uploads/papers/icpa-ncos-14-poster.pdf" target="_blank" rel="noopener" style="color:var(--color-accent)">Poster PDF</a>'
+    venue: '14th International Conference on Photonics and Applications (ICPA-NCOS 14). <a href="uploads/papers/icpa-ncos-14-peak-matching.pdf" target="_blank" rel="noopener">Paper PDF</a> · <a href="uploads/papers/icpa-ncos-14-poster.pdf" target="_blank" rel="noopener">Poster PDF</a>'
   },
   {
     kind: 'Proceedings', date: '2025-12-01',
     authors: 'Dinh, T. T. & Duong, V. (2025)',
     title: 'Raman spectroscopy for methanol detection: 1D vs. 2D CNN performance evaluation',
-    venue: 'Proceedings of the 9th International Conference on Applied and Engineering Physics (ICAEP-9), Nha Trang, Vietnam. ISBN 978-604-357-474-6. <a href="https://drive.google.com/file/d/14afwEQsOZ3XkHiRBsLrkNgR8n0127yDh/view?usp=sharing" target="_blank" rel="noopener" style="color:var(--color-accent)">Proceedings PDF</a>'
+    venue: 'Proceedings of the 9th International Conference on Applied and Engineering Physics (ICAEP-9), Nha Trang, Vietnam. ISBN 978-604-357-474-6. <a href="https://drive.google.com/file/d/14afwEQsOZ3XkHiRBsLrkNgR8n0127yDh/view?usp=sharing" target="_blank" rel="noopener">Proceedings PDF</a>'
   }
 ];
 
